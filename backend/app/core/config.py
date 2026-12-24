@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -12,6 +11,15 @@ class Settings(BaseSettings):
     app_env: str = "development"
 
     database_url: str
+
+    ai_base_url: str
+    ai_api_key: str
+    ai_model: str
+
+    request_limit: int = 5
+    limit_window_hours: int = 24
+    session_hours: int = 24
+    cors_origins: list[str] = ["http://localhost:5173"]
 
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
