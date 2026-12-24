@@ -54,6 +54,12 @@ Activer l'environnement virtuel sous Windows PowerShell :
 .\.venv\Scripts\Activate.ps1
 ```
 
+Activer l'environnement virtuel sous macOS et Linux :
+
+```
+source .venv/bin/activate
+```
+
 Installer les dépendances :
 
 ```bash
@@ -68,11 +74,11 @@ uvicorn app.main:app --reload
 
 API disponible à l'adresse :
 
-http://127.0.0.1:8000
+<http://127.0.0.1:8000>
 
 Documentation interactive :
 
-http://127.0.0.1:8000/docs
+<http://127.0.0.1:8000/docs>
 
 ### 5. Installer le frontend
 
@@ -86,13 +92,13 @@ npm run dev
 
 Frontend disponible à l'adresse indiquée par Vite, généralement :
 
-http://localhost:5173
+<http://localhost:5173>
 
 ## Vérification
 
 Endpoint de santé :
 
-http://127.0.0.1:8000/health
+<http://127.0.0.1:8000/health>
 
 ## Arrêter PostgreSQL
 
