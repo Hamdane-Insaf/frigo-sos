@@ -1,0 +1,79 @@
+.frigo-input-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+}
+
+.frigo-input-label {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.frigo-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+
+  min-height: 48px;
+  padding: 0 var(--space-4);
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.frigo-input-wrapper:focus-within {
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 3px var(--color-vanilla);
+}
+
+.frigo-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  outline: none;
+
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+}
+
+.frigo-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.frigo-input-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.frigo-input-wrapper--error {
+  border-color: var(--color-error);
+}
+
+.frigo-input-error {
+  color: var(--color-error);
+  font-size: var(--font-size-xs);
+}
+
+.frigo-input-helper {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.frigo-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
