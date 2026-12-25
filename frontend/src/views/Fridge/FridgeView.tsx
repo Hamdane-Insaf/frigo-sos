@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
-import { ChevronLeft, Camera } from "lucide-react";
+import { ChevronLeft, Camera, CheckCircle2 } from "lucide-react";
 
 import { Button } from "../../components/ui/Button";
 
 import { CameraCapture } from "../../features/fridge/components/CameraCapture";
-
 import { PhotoPreview } from "../../features/fridge/components/PhotoPreview";
+import { IngredientList } from "../../features/fridge/components/IngredientList";
+
+import type { Ingredient } from "../../features/fridge/types/fridge.types";
 
 import "./FridgeView.css";
 
@@ -17,24 +19,54 @@ export function FridgeView() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
-  const mode = searchParams.get("mode") ?? "scan";
-  const isManual = mode === "manual";
-
-  const activeStep = isManual ? 2 : 1;
-
   const [photo, setPhoto] = useState<File | null>(null);
 
+  const [ingredients, setIngredients] = useState<Ingredient[]>([]);
+
+  const mode = searchParams.get("mode") ?? "scan";
+
+  const isManual = mode === "manual";
+
+  const isPreferences =
+    isManual &&
+    searchParams.get("step") === "preferences" &&
+    ingredients.length > 0;
+
+  const activeStep = isPreferences ? 3 : isManual ? 2 : 1;
+
+  const title = isPreferences
+    ? "Mes préférences"
+    : isManual
+      ? "Saisir mes ingrédients"
+      : "Scanner mes ingrédients";
+
   const handleManualEntry = () => {
-    setPhoto(null);
     navigate("/frigo?mode=manual");
   };
 
+  const handleValidateIngredients = () => {
+    if (ingredients.length === 0) return;
+
+    navigate("/frigo?mode=manual&step=preferences");
+  };
+
   const handleBack = () => {
+    if (isPreferences) {
+      navigate("/frigo?mode=manual");
+      return;
+    }
+
+    if (isManual) {
+      navigate(photo ? "/frigo?mode=scan" : "/");
+      return;
+    }
+
     if (photo) {
       setPhoto(null);
-    } else {
-      navigate("/");
+      return;
     }
+
+    navigate("/");
   };
 
   return (
@@ -51,9 +83,7 @@ export function FridgeView() {
 
         <p className="fridge-view__step-label">Étape {activeStep} sur 3</p>
 
-        <h1>
-          {isManual ? "Saisir mes ingrédients" : "Scanner mes ingrédients"}
-        </h1>
+        <h1>{title}</h1>
 
         <ol
           className="fridge-view__progress"
@@ -76,20 +106,47 @@ export function FridgeView() {
         </ol>
       </header>
 
-      {isManual ? (
-        <section>
+      {isPreferences ? (
+        <section className="fridge-view__confirmation">
+          <CheckCircle2 size={32} strokeWidth={1.5} />
+
+          <h2>Ingrédients confirmés !</h2>
+
+          <p>
+            {ingredients.length} ingrédient
+            {ingredients.length > 1 ? "s" : ""} dans ta liste.
+          </p>
+
           <p className="fridge-view__description">
-            La saisie manuelle sera intégrée à la prochaine étape.
+            Les préférences culinaires seront disponibles à la prochaine étape
+            du développement.
           </p>
 
           <Button
+            variant="secondary"
+            fullWidth
+            onClick={() => navigate("/frigo?mode=manual")}
+          >
+            Modifier mes ingrédients
+          </Button>
+        </section>
+      ) : isManual ? (
+        <>
+          <IngredientList
+            ingredients={ingredients}
+            onChange={setIngredients}
+            onValidate={handleValidateIngredients}
+          />
+
+          <Button
+            variant="secondary"
             fullWidth
             leftIcon={<Camera size={18} />}
             onClick={() => navigate("/frigo?mode=scan")}
           >
-            Prendre une photo
+            {photo ? "Revenir à la photo" : "Prendre une photo"}
           </Button>
-        </section>
+        </>
       ) : photo ? (
         <PhotoPreview
           photo={photo}
