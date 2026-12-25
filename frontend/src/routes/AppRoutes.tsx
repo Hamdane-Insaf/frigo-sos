@@ -1,12 +1,48 @@
+import { useState } from "react";
+
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import { MobileLayout } from "../components/layout/MobileLayout/MobileLayout";
 import { PlaceholderView } from "../views/PlaceholderView";
+import { OnboardingView } from "../views/Onboarding/OnboardingView";
+
+import {
+  hasCompletedOnboarding,
+  completeOnboarding,
+} from "../storage/onboardingStorage";
 
 export function AppRoutes() {
+  const [onboardingCompleted, setOnboardingCompleted] = useState(
+    hasCompletedOnboarding,
+  );
+
+  const handleOnboardingComplete = () => {
+    completeOnboarding();
+    setOnboardingCompleted(true);
+  };
+
   return (
     <Routes>
-      <Route element={<MobileLayout />}>
+      <Route
+        path="/onboarding"
+        element={
+          onboardingCompleted ? (
+            <Navigate to="/" replace />
+          ) : (
+            <OnboardingView onComplete={handleOnboardingComplete} />
+          )
+        }
+      />
+
+      <Route
+        element={
+          onboardingCompleted ? (
+            <MobileLayout />
+          ) : (
+            <Navigate to="/onboarding" replace />
+          )
+        }
+      >
         <Route index element={<PlaceholderView title="Accueil" />} />
 
         <Route path="explorer" element={<PlaceholderView title="Explorer" />} />

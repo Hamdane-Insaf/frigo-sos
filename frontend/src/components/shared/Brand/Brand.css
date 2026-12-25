@@ -1,0 +1,26 @@
+.frigo-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.frigo-brand__logo {
+  width: 36px;
+  height: 36px;
+
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
+.frigo-brand__name {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.frigo-brand__name em {
+  font-weight: 600;
+}
