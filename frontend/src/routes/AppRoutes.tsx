@@ -5,6 +5,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import { MobileLayout } from "../components/layout/MobileLayout/MobileLayout";
 import { PlaceholderView } from "../views/PlaceholderView";
 import { OnboardingView } from "../views/Onboarding/OnboardingView";
+import { HomeView } from "../views/Home/HomeView";
 
 import {
   hasCompletedOnboarding,
@@ -43,7 +44,7 @@ export function AppRoutes() {
           )
         }
       >
-        <Route index element={<PlaceholderView title="Accueil" />} />
+        <Route index element={<HomeView />} />
 
         <Route path="explorer" element={<PlaceholderView title="Explorer" />} />
 
