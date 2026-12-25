@@ -1,0 +1,129 @@
+
+.recipe-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  min-width: 0;
+}
+
+.recipe-card__media {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 1.1;
+
+  overflow: hidden;
+
+  background: var(--color-illustration-backdrop);
+  border-radius: var(--radius-lg);
+}
+
+.recipe-card__image-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.recipe-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.3s ease;
+}
+
+.recipe-card__placeholder {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  color: var(--color-text-muted);
+}
+
+.recipe-card__bookmark {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+
+  display: grid;
+  place-items: center;
+
+  width: 2.75rem;
+  height: 2.75rem;
+
+  background: rgb(255 255 255 / 90%);
+  color: var(--color-text);
+
+  border: 0;
+  border-radius: 50%;
+
+  cursor: pointer;
+}
+
+.recipe-card__bookmark[aria-pressed="true"] {
+  color: var(--color-text);
+  background: var(--color-primary);
+}
+
+.recipe-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.recipe-card__cuisine {
+  color: var(--color-text-muted);
+
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.recipe-card__title {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 4vw, 1.25rem);
+
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.recipe-card__metadata {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.recipe-card__duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+@media (hover: hover) {
+  .recipe-card__image-link:hover .recipe-card__image {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe-card__image {
+    transition: none;
+  }
+
+  .recipe-card__image-link:hover .recipe-card__image {
+    transform: none;
+  }
+}

@@ -10,6 +10,8 @@ import { Input } from "../../components/ui/Input";
 
 import { HomeHero } from "../../features/home/components/HomeHero";
 import { ChefTip } from "../../features/home/components/ChefTip";
+import { RecipeIdeas } from "../../features/home/components/RecipeIdeas";
+import { CuisineCategories } from "../../features/home/components/CuisineCategories";
 
 import "./HomeView.css";
 
@@ -29,6 +31,8 @@ export function HomeView() {
 
   return (
     <div className="home-view">
+      {/* Application brand */}
+
       <header className="home-view__header">
         <Brand />
       </header>
@@ -107,6 +111,14 @@ export function HomeView() {
           onChange={(event) => setSearch(event.target.value)}
         />
       </motion.form>
+
+      {/* Recipe suggestions */}
+
+      <RecipeIdeas />
+
+      {/* International cuisines */}
+
+      <CuisineCategories />
 
       {/* Daily cooking tip */}
 
