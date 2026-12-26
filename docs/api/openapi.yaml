@@ -1,0 +1,1788 @@
+openapi: 3.0.3
+info:
+  title: Frigo SOS — API applicative
+  version: 0.2.0-draft
+  description: Proposition d’harmonisation du 26/12/2026, à valider en équipe. Routes sessions et conseil reprises
+    du contrat backend (CONTRAT.pdf, sections 1–2) ; déclarées développées par le membre backend, non vérifiées
+    ici. Contrats IA et catalogue proposés, non testés en exécution. Mode invité avec session anonyme ; aucun compte
+    ni synchronisation dans ce périmètre.
+servers:
+- url: http://localhost:8000/api
+  description: Développement local
+tags:
+- name: Sessions
+  description: Sessions anonymes et quota. Aucun compte requis.
+- name: IA
+- name: Recettes
+- name: Référentiels
+paths:
+  /sessions:
+    post:
+      operationId: createSession
+      summary: Créer une session anonyme
+      tags:
+      - Sessions
+      description: 'Contrat backend : device_id, token, remaining ; pas de compte. Politique de renouvellement et
+        persistance à confirmer.'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionCreateRequest'
+            example:
+              device_id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+      responses:
+        '201':
+          description: Session créée.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+              example:
+                token: exemple-jeton-fictif
+                remaining: 5
+        '422':
+          description: Données invalides ; format exact à confirmer.
+  /sessions/me:
+    get:
+      operationId: getSessionQuota
+      summary: Consulter le quota de la session
+      tags:
+      - Sessions
+      security:
+      - SessionBearer: []
+      responses:
+        '200':
+          description: Quota restant.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionQuota'
+              example:
+                remaining: 4
+        '401':
+          description: Jeton manquant, invalide ou expiré (message proposé à confirmer).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegacyError'
+              example:
+                detail: Session invalide ou expirée
+  /conseil-du-jour:
+    get:
+      operationId: getDailyAdvice
+      summary: Conseil du jour
+      description: Fiche vérifiée, sélection aléatoire. Route existante déclarée par le membre backend ; format
+        public repris de son exemple.
+      tags:
+      - Référentiels
+      responses:
+        '200':
+          description: Conseil du jour.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Advice'
+              example:
+                categorie: CONSERVATION
+                texte: Conservez les herbes fraîches dans un linge humide.
+        '404':
+          description: Aucune fiche disponible ; format exact à confirmer.
+        '422':
+          description: Langue non valide ; format exact à confirmer.
+      parameters:
+      - name: langue
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Langue du conseil (fr ou ar).
+          enum:
+          - fr
+          - ar
+          default: fr
+  /ai/ingredients/recognize:
+    post:
+      operationId: recognizeIngredients
+      summary: Reconnaître les ingrédients de 1 à 8 photos
+      description: Répéter le champ images dans FormData. Suppression après analyse ; aucune conservation par défaut.
+        Candidats à confirmer. Route protégée par session anonyme. Quota géré par le backend ; règle de décompte
+        par demande utilisateur (et non par appel interne) proposée, à valider.
+      tags:
+      - IA
+      responses:
+        '200':
+          description: Succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecognitionResponse'
+              example:
+                ingredients:
+                - id: null
+                  name: tomate
+                  quantity: null
+                  unit: null
+                  requires_confirmation: true
+                - id: null
+                  name: œuf
+                  quantity: 3
+                  unit: piece
+                  requires_confirmation: true
+                warnings: []
+        '400':
+          description: Requête incohérente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: Requête incohérente.
+                  details: []
+                  request_id: req-demo-001
+        '401':
+          description: Jeton manquant, invalide ou expiré (message proposé à confirmer).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegacyError'
+              example:
+                detail: Session invalide ou expirée
+        '413':
+          description: Fichier trop volumineux.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: FILE_TOO_LARGE
+                  message: Fichier trop volumineux.
+                  details: []
+                  request_id: req-demo-001
+        '415':
+          description: Format non accepté.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: UNSUPPORTED_MEDIA_TYPE
+                  message: Format non accepté.
+                  details: []
+                  request_id: req-demo-001
+        '422':
+          description: Champs non conformes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: VALIDATION_ERROR
+                  message: Champs non conformes.
+                  details: []
+                  request_id: req-demo-001
+        '429':
+          description: Quota de demandes IA atteint (5 par 24 h selon la configuration actuelle ; valeur configurable).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegacyError'
+              example:
+                detail: Limite de requêtes atteinte
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 0
+              description: Secondes avant nouvel essai si le serveur fournit cet en-tête (à confirmer).
+        '500':
+          description: Erreur interne.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INTERNAL_ERROR
+                  message: Erreur interne.
+                  details: []
+                  request_id: req-demo-001
+        '502':
+          description: Réponse invalide ou erreur du fournisseur IA ; format proposé à valider.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegacyError'
+              example:
+                detail: Erreur du fournisseur IA
+        '503':
+          description: Service temporairement indisponible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: SERVICE_UNAVAILABLE
+                  message: Service temporairement indisponible.
+                  details: []
+                  request_id: req-demo-001
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+              - images
+              - consent
+              properties:
+                images:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+                  description: Fichiers JPEG, PNG ou WebP ; 5 Mio/image proposés après compression à 1024 px.
+                  minItems: 1
+                  maxItems: 8
+                consent:
+                  type: boolean
+                  description: Consentement explicite.
+                  enum:
+                  - true
+                language:
+                  type: string
+                  description: Langue de la réponse ; ar = arabe, variante à valider.
+                  enum:
+                  - fr
+                  - ar
+                  default: fr
+      security:
+      - SessionBearer: []
+  /ai/ingredients/parse-text:
+    post:
+      operationId: parseIngredientsText
+      summary: Interpréter une liste libre
+      description: Même format de candidats que la photo. La saisie structurée peut éviter cet appel. Route protégée
+        par session anonyme. Quota géré par le backend ; règle de décompte par demande utilisateur (et non par appel
+        interne) proposée, à valider.
+      tags:
+      - IA
+      responses:
+        '200':
+          description: Succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecognitionResponse'
+              example:
+                ingredients:
+                - id: null
+                  name: tomate
+                  quantity: null
+                  unit: null
+                  requires_confirmation: true
+                - id: null
+                  name: œuf
+                  quantity: 3
+                  unit: piece
+                  requires_confirmation: true
+                warnings: []
+        '401':
+          description: Jeton manquant, invalide ou expiré (message proposé à confirmer).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegacyError'
+              example:
+                detail: Session invalide ou expirée
+        '422':
+          description: Champs non conformes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: VALIDATION_ERROR
+                  message: Champs non conformes.
+                  details: []
+                  request_id: req-demo-001
+        '429':
+          description: Quota de demandes IA atteint (5 par 24 h selon la configuration actuelle ; valeur configurable).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegacyError'
+              example:
+                detail: Limite de requêtes atteinte
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 0
+              description: Secondes avant nouvel essai si le serveur fournit cet en-tête (à confirmer).
+        '500':
+          description: Erreur interne.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INTERNAL_ERROR
+                  message: Erreur interne.
+                  details: []
+                  request_id: req-demo-001
+        '502':
+          description: Réponse invalide ou erreur du fournisseur IA ; format proposé à valider.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegacyError'
+              example:
+                detail: Erreur du fournisseur IA
+        '503':
+          description: Service temporairement indisponible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: SERVICE_UNAVAILABLE
+                  message: Service temporairement indisponible.
+                  details: []
+                  request_id: req-demo-001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TextRecognitionRequest'
+            example:
+              text: 2 tomates et 3 œufs
+              language: fr
+      security:
+      - SessionBearer: []
+  /recipes/suggestions:
+    post:
+      operationId: suggestRecipes
+      summary: Suggérer des recettes personnalisées
+      description: Recherche catalogue puis adaptation ou génération si nécessaire. 200 avec suggestions vides si
+        aucun résultat validé. Si IA indisponible, retourner les candidats catalogue valides avec avertissement
+        ; 503 si traitement impossible. Les recettes IA sont éphémères, sauvegardables localement. Route protégée
+        par session anonyme. Quota géré par le backend ; règle de décompte par demande utilisateur (et non par appel
+        interne) proposée, à valider.
+      tags:
+      - Recettes
+      responses:
+        '200':
+          description: Succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuggestionResponse'
+              example:
+                suggestions:
+                - recipe:
+                    id: 0b0b2200-1111-4222-8333-123456789001
+                    title: Œufs à la tomate
+                    description: Plat simple à la poêle.
+                    image_url: null
+                    cuisine: moroccan
+                    difficulty: easy
+                    prep_minutes: 5
+                    cook_minutes: 15
+                    duration_minutes: 20
+                    servings: 2
+                    ingredients:
+                    - id: null
+                      name: tomate
+                      quantity_per_serving: 1
+                      unit: piece
+                      is_optional: false
+                    - id: null
+                      name: œuf
+                      quantity_per_serving: 2
+                      unit: piece
+                      is_optional: false
+                    steps:
+                    - position: 1
+                      instruction: Préparer les tomates.
+                      duration_minutes: 5
+                      temperature_celsius: null
+                    - position: 2
+                      instruction: Cuire les tomates, puis ajouter les œufs et terminer la cuisson.
+                      duration_minutes: 15
+                      temperature_celsius: null
+                    allergens:
+                    - egg
+                    allergen_information_complete: true
+                    source: catalog
+                    base_recipe_id: null
+                    plating_tips: Servir chaud.
+                    safety_warning: Vérifiez les ingrédients, les emballages et les conditions de conservation avant
+                      de cuisiner.
+                    language: fr
+                  match_score: 100
+                  missing_ingredients: []
+                  warnings: []
+                warnings: []
+        '400':
+          description: Requête incohérente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: Requête incohérente.
+                  details: []
+                  request_id: req-demo-001
+        '401':
+          description: Jeton manquant, invalide ou expiré (message proposé à confirmer).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegacyError'
+              example:
+                detail: Session invalide ou expirée
+        '422':
+          description: Champs non conformes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: VALIDATION_ERROR
+                  message: Champs non conformes.
+                  details: []
+                  request_id: req-demo-001
+        '429':
+          description: Quota de demandes IA atteint (5 par 24 h selon la configuration actuelle ; valeur configurable).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegacyError'
+              example:
+                detail: Limite de requêtes atteinte
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 0
+              description: Secondes avant nouvel essai si le serveur fournit cet en-tête (à confirmer).
+        '500':
+          description: Erreur interne.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INTERNAL_ERROR
+                  message: Erreur interne.
+                  details: []
+                  request_id: req-demo-001
+        '502':
+          description: Réponse invalide ou erreur du fournisseur IA ; format proposé à valider.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegacyError'
+              example:
+                detail: Erreur du fournisseur IA
+        '503':
+          description: Service temporairement indisponible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: SERVICE_UNAVAILABLE
+                  message: Service temporairement indisponible.
+                  details: []
+                  request_id: req-demo-001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SuggestionRequest'
+            example:
+              ingredients:
+              - id: null
+                name: tomate
+                quantity: 2
+                unit: piece
+                expiry_date: null
+              - id: null
+                name: œuf
+                quantity: 4
+                unit: piece
+                expiry_date: null
+              cuisine: moroccan
+              max_duration_minutes: 30
+              servings: 2
+              excluded_allergens:
+              - peanut
+              diets: []
+              allow_missing_ingredients: false
+              language: fr
+              limit: 3
+      security:
+      - SessionBearer: []
+  /recipes:
+    get:
+      operationId: listRecipes
+      summary: Rechercher et filtrer le catalogue
+      description: Uniquement catalogue publié ; tri stable, pagination. Route publique du catalogue ; ne consomme
+        pas le quota IA (proposition).
+      tags:
+      - Recettes
+      responses:
+        '200':
+          description: Succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipePage'
+              example:
+                items:
+                - id: 0b0b2200-1111-4222-8333-123456789001
+                  title: Œufs à la tomate
+                  description: Plat simple à la poêle.
+                  image_url: null
+                  cuisine: moroccan
+                  difficulty: easy
+                  prep_minutes: 5
+                  cook_minutes: 15
+                  duration_minutes: 20
+                  servings: 2
+                  ingredients:
+                  - id: null
+                    name: tomate
+                    quantity_per_serving: 1
+                    unit: piece
+                    is_optional: false
+                  - id: null
+                    name: œuf
+                    quantity_per_serving: 2
+                    unit: piece
+                    is_optional: false
+                  steps:
+                  - position: 1
+                    instruction: Préparer les tomates.
+                    duration_minutes: 5
+                    temperature_celsius: null
+                  - position: 2
+                    instruction: Cuire les tomates, puis ajouter les œufs et terminer la cuisson.
+                    duration_minutes: 15
+                    temperature_celsius: null
+                  allergens:
+                  - egg
+                  allergen_information_complete: true
+                  source: catalog
+                  base_recipe_id: null
+                  plating_tips: Servir chaud.
+                  safety_warning: Vérifiez les ingrédients, les emballages et les conditions de conservation avant
+                    de cuisiner.
+                  language: fr
+                page: 1
+                page_size: 20
+                total: 1
+        '422':
+          description: Champs non conformes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: VALIDATION_ERROR
+                  message: Champs non conformes.
+                  details: []
+                  request_id: req-demo-001
+        '429':
+          description: Limitation technique de trafic, distincte du quota IA.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: RATE_LIMITED
+                  message: Trop de requêtes.
+                  details: []
+                  request_id: req-demo-001
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 0
+              description: Secondes avant nouvel essai.
+        '500':
+          description: Erreur interne.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INTERNAL_ERROR
+                  message: Erreur interne.
+                  details: []
+                  request_id: req-demo-001
+        '503':
+          description: Service temporairement indisponible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: SERVICE_UNAVAILABLE
+                  message: Service temporairement indisponible.
+                  details: []
+                  request_id: req-demo-001
+      parameters:
+      - name: langue
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Langue du conseil (fr ou ar).
+          enum:
+          - fr
+          - ar
+          default: fr
+      - name: cuisine
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/Cuisine'
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Recherche titre/ingrédient.
+          maxLength: 120
+      - name: difficulty
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/Difficulty'
+      - name: max_duration_minutes
+        in: query
+        required: false
+        schema:
+          type: integer
+          description: Limite.
+          minimum: 1
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          description: Page.
+          minimum: 1
+          default: 1
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          description: Taille.
+          minimum: 1
+          maximum: 50
+          default: 20
+  /recipes/discover:
+    get:
+      operationId: discoverRecipes
+      summary: Découverte de l’accueil
+      description: Aucun appel IA ; affiche une sélection éditoriale du catalogue publié. Route publique du catalogue
+        ; ne consomme pas le quota IA (proposition).
+      tags:
+      - Recettes
+      responses:
+        '200':
+          description: Succès
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Recipe'
+                description: Sélection du catalogue.
+              example:
+              - id: 0b0b2200-1111-4222-8333-123456789001
+                title: Œufs à la tomate
+                description: Plat simple à la poêle.
+                image_url: null
+                cuisine: moroccan
+                difficulty: easy
+                prep_minutes: 5
+                cook_minutes: 15
+                duration_minutes: 20
+                servings: 2
+                ingredients:
+                - id: null
+                  name: tomate
+                  quantity_per_serving: 1
+                  unit: piece
+                  is_optional: false
+                - id: null
+                  name: œuf
+                  quantity_per_serving: 2
+                  unit: piece
+                  is_optional: false
+                steps:
+                - position: 1
+                  instruction: Préparer les tomates.
+                  duration_minutes: 5
+                  temperature_celsius: null
+                - position: 2
+                  instruction: Cuire les tomates, puis ajouter les œufs et terminer la cuisson.
+                  duration_minutes: 15
+                  temperature_celsius: null
+                allergens:
+                - egg
+                allergen_information_complete: true
+                source: catalog
+                base_recipe_id: null
+                plating_tips: Servir chaud.
+                safety_warning: Vérifiez les ingrédients, les emballages et les conditions de conservation avant
+                  de cuisiner.
+                language: fr
+        '422':
+          description: Champs non conformes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: VALIDATION_ERROR
+                  message: Champs non conformes.
+                  details: []
+                  request_id: req-demo-001
+        '429':
+          description: Limitation technique de trafic, distincte du quota IA.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: RATE_LIMITED
+                  message: Trop de requêtes.
+                  details: []
+                  request_id: req-demo-001
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 0
+              description: Secondes avant nouvel essai.
+        '500':
+          description: Erreur interne.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INTERNAL_ERROR
+                  message: Erreur interne.
+                  details: []
+                  request_id: req-demo-001
+        '503':
+          description: Service temporairement indisponible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: SERVICE_UNAVAILABLE
+                  message: Service temporairement indisponible.
+                  details: []
+                  request_id: req-demo-001
+      parameters:
+      - name: langue
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Langue du conseil (fr ou ar).
+          enum:
+          - fr
+          - ar
+          default: fr
+      - name: cuisine
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/Cuisine'
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          description: Nombre.
+          minimum: 1
+          maximum: 20
+          default: 8
+  /recipes/{id}:
+    get:
+      operationId: getRecipe
+      summary: Détail d’une recette du catalogue
+      description: Cette route ne résout pas les UUID éphémères des adaptations/générations ; le frontend conserve
+        leur objet complet. Route publique du catalogue ; ne consomme pas le quota IA (proposition).
+      tags:
+      - Recettes
+      responses:
+        '200':
+          description: Succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recipe'
+              example:
+                id: 0b0b2200-1111-4222-8333-123456789001
+                title: Œufs à la tomate
+                description: Plat simple à la poêle.
+                image_url: null
+                cuisine: moroccan
+                difficulty: easy
+                prep_minutes: 5
+                cook_minutes: 15
+                duration_minutes: 20
+                servings: 2
+                ingredients:
+                - id: null
+                  name: tomate
+                  quantity_per_serving: 1
+                  unit: piece
+                  is_optional: false
+                - id: null
+                  name: œuf
+                  quantity_per_serving: 2
+                  unit: piece
+                  is_optional: false
+                steps:
+                - position: 1
+                  instruction: Préparer les tomates.
+                  duration_minutes: 5
+                  temperature_celsius: null
+                - position: 2
+                  instruction: Cuire les tomates, puis ajouter les œufs et terminer la cuisson.
+                  duration_minutes: 15
+                  temperature_celsius: null
+                allergens:
+                - egg
+                allergen_information_complete: true
+                source: catalog
+                base_recipe_id: null
+                plating_tips: Servir chaud.
+                safety_warning: Vérifiez les ingrédients, les emballages et les conditions de conservation avant
+                  de cuisiner.
+                language: fr
+        '404':
+          description: Ressource introuvable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: Ressource introuvable.
+                  details: []
+                  request_id: req-demo-001
+        '422':
+          description: Champs non conformes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: VALIDATION_ERROR
+                  message: Champs non conformes.
+                  details: []
+                  request_id: req-demo-001
+        '429':
+          description: Limitation technique de trafic, distincte du quota IA.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: RATE_LIMITED
+                  message: Trop de requêtes.
+                  details: []
+                  request_id: req-demo-001
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 0
+              description: Secondes avant nouvel essai.
+        '500':
+          description: Erreur interne.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INTERNAL_ERROR
+                  message: Erreur interne.
+                  details: []
+                  request_id: req-demo-001
+        '503':
+          description: Service temporairement indisponible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: SERVICE_UNAVAILABLE
+                  message: Service temporairement indisponible.
+                  details: []
+                  request_id: req-demo-001
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          description: ID catalogue.
+          format: uuid
+      - name: langue
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Langue du conseil (fr ou ar).
+          enum:
+          - fr
+          - ar
+          default: fr
+  /cuisines:
+    get:
+      operationId: listCuisines
+      summary: Lister les cuisines
+      description: ' Route publique du catalogue ; ne consomme pas le quota IA (proposition).'
+      tags:
+      - Référentiels
+      responses:
+        '200':
+          description: Succès
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CuisineItem'
+                description: Cuisines disponibles.
+              example:
+              - code: moroccan
+                label: Marocaine
+              - code: spanish
+                label: Espagnole
+        '422':
+          description: Champs non conformes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: VALIDATION_ERROR
+                  message: Champs non conformes.
+                  details: []
+                  request_id: req-demo-001
+        '429':
+          description: Limitation technique de trafic, distincte du quota IA.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: RATE_LIMITED
+                  message: Trop de requêtes.
+                  details: []
+                  request_id: req-demo-001
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 0
+              description: Secondes avant nouvel essai.
+        '500':
+          description: Erreur interne.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INTERNAL_ERROR
+                  message: Erreur interne.
+                  details: []
+                  request_id: req-demo-001
+        '503':
+          description: Service temporairement indisponible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: SERVICE_UNAVAILABLE
+                  message: Service temporairement indisponible.
+                  details: []
+                  request_id: req-demo-001
+      parameters:
+      - name: langue
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Langue du conseil (fr ou ar).
+          enum:
+          - fr
+          - ar
+          default: fr
+components:
+  schemas:
+    Language:
+      type: string
+      description: Langue de la réponse ; ar = arabe, variante à valider.
+      enum:
+      - fr
+      - ar
+    Cuisine:
+      type: string
+      description: Codes techniques proposés ; libellés traduits côté UI.
+      enum:
+      - moroccan
+      - spanish
+      - italian
+      - french
+      - asian
+      - lebanese
+      - other
+    Difficulty:
+      type: string
+      description: Difficulté.
+      enum:
+      - easy
+      - medium
+      - hard
+    Source:
+      type: string
+      description: Origine de la recette.
+      enum:
+      - catalog
+      - adapted
+      - generated
+    Unit:
+      type: string
+      description: Unités normalisées ; conversion seulement entre unités compatibles.
+      enum:
+      - g
+      - kg
+      - ml
+      - l
+      - piece
+      - tsp
+      - tbsp
+    Diet:
+      type: string
+      description: Régimes déclarés ; aucune promesse médicale.
+      enum:
+      - vegetarian
+      - no_pork
+      - halal
+      - gluten_free
+      - lactose_free
+      - light
+    Allergen:
+      type: string
+      description: Codes d’exclusion proposés ; taxonomie à valider.
+      enum:
+      - gluten
+      - crustaceans
+      - egg
+      - fish
+      - peanut
+      - soy
+      - milk
+      - tree_nuts
+      - celery
+      - mustard
+      - sesame
+      - sulfites
+      - lupin
+      - molluscs
+    Equipment:
+      type: string
+      description: Équipement accessible ; liste initiale proposée.
+      enum:
+      - oven
+      - microwave
+      - stovetop
+      - blender
+    Ingredient:
+      type: object
+      description: Ingrédient confirmé par l’utilisateur avant la recommandation ; quantité et unité toutes deux
+        nulles si inconnues.
+      additionalProperties: false
+      required:
+      - id
+      - name
+      - quantity
+      - unit
+      - expiry_date
+      properties:
+        id:
+          type: string
+          description: ID du référentiel, null si non reconnu.
+          format: uuid
+          nullable: true
+        name:
+          type: string
+          description: Nom affiché ou saisi.
+          minLength: 1
+          maxLength: 120
+        quantity:
+          type: number
+          description: Quantité disponible ; null si inconnue.
+          minimum: 0
+          exclusiveMinimum: true
+          nullable: true
+        unit:
+          type: string
+          description: Unités normalisées ; conversion seulement entre unités compatibles.
+          enum:
+          - g
+          - kg
+          - ml
+          - l
+          - piece
+          - tsp
+          - tbsp
+          nullable: true
+        expiry_date:
+          type: string
+          description: Date limite déclarée par l’utilisateur ; jamais déduite de la photo.
+          format: date
+          nullable: true
+    DetectedIngredient:
+      type: object
+      description: Candidat issu du modèle ; jamais un stock confirmé.
+      additionalProperties: false
+      required:
+      - id
+      - name
+      - quantity
+      - unit
+      - requires_confirmation
+      properties:
+        id:
+          type: string
+          description: ID du référentiel ou null.
+          format: uuid
+          nullable: true
+        name:
+          type: string
+          description: Nom candidat.
+          minLength: 1
+          maxLength: 120
+        quantity:
+          type: number
+          description: Estimation éventuelle, à confirmer.
+          minimum: 0
+          exclusiveMinimum: true
+          nullable: true
+        unit:
+          type: string
+          description: Unités normalisées ; conversion seulement entre unités compatibles.
+          enum:
+          - g
+          - kg
+          - ml
+          - l
+          - piece
+          - tsp
+          - tbsp
+          nullable: true
+        requires_confirmation:
+          type: boolean
+          description: Toujours true pour une détection photo.
+          enum:
+          - true
+    RecognitionResponse:
+      type: object
+      description: ''
+      additionalProperties: false
+      required:
+      - ingredients
+      - warnings
+      properties:
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/DetectedIngredient'
+          description: Candidats dédupliqués.
+        warnings:
+          type: array
+          items:
+            type: string
+            description: Code machine.
+          description: Ex. BLURRY_IMAGE, NO_INGREDIENTS, UNKNOWN_ITEM.
+    TextRecognitionRequest:
+      type: object
+      description: ''
+      additionalProperties: false
+      required:
+      - text
+      - language
+      properties:
+        text:
+          type: string
+          description: Liste libre des ingrédients.
+          minLength: 1
+          maxLength: 2000
+        language:
+          $ref: '#/components/schemas/Language'
+    RecipeIngredient:
+      type: object
+      description: ''
+      additionalProperties: false
+      required:
+      - id
+      - name
+      - quantity_per_serving
+      - unit
+      - is_optional
+      properties:
+        id:
+          type: string
+          description: ID du référentiel ou null.
+          format: uuid
+          nullable: true
+        name:
+          type: string
+          description: Nom de l’ingrédient.
+          minLength: 1
+        quantity_per_serving:
+          type: number
+          description: Quantité par personne.
+          minimum: 0
+          exclusiveMinimum: true
+        unit:
+          $ref: '#/components/schemas/Unit'
+        is_optional:
+          type: boolean
+          description: Ingrédient facultatif. Une allergie reste éliminatoire même si facultatif.
+    RecipeStep:
+      type: object
+      description: ''
+      additionalProperties: false
+      required:
+      - position
+      - instruction
+      - duration_minutes
+      - temperature_celsius
+      properties:
+        position:
+          type: integer
+          description: Ordre à partir de 1.
+          minimum: 1
+        instruction:
+          type: string
+          description: Instruction traduite.
+          minLength: 1
+        duration_minutes:
+          type: integer
+          description: Durée indicative ; null si non chronométrée.
+          minimum: 0
+          nullable: true
+        temperature_celsius:
+          type: number
+          description: Température de cuisson éventuelle ; null si non applicable.
+          nullable: true
+    Recipe:
+      type: object
+      description: ''
+      additionalProperties: false
+      required:
+      - id
+      - title
+      - description
+      - image_url
+      - cuisine
+      - difficulty
+      - prep_minutes
+      - cook_minutes
+      - duration_minutes
+      - servings
+      - ingredients
+      - steps
+      - allergens
+      - allergen_information_complete
+      - source
+      - base_recipe_id
+      - plating_tips
+      - safety_warning
+      - language
+      properties:
+        id:
+          type: string
+          description: UUID stable du catalogue ou UUID éphémère fourni par le serveur.
+          format: uuid
+        title:
+          type: string
+          description: Titre traduit.
+          minLength: 1
+        description:
+          type: string
+          description: Description courte.
+        image_url:
+          type: string
+          description: URL HTTPS ou chemin relatif au serveur ; null = illustration locale de remplacement.
+          nullable: true
+        cuisine:
+          $ref: '#/components/schemas/Cuisine'
+        difficulty:
+          $ref: '#/components/schemas/Difficulty'
+        prep_minutes:
+          type: integer
+          description: Préparation.
+          minimum: 0
+        cook_minutes:
+          type: integer
+          description: Cuisson.
+          minimum: 0
+        duration_minutes:
+          type: integer
+          description: Durée totale estimée, incluant attente ; cohérente avec les étapes.
+          minimum: 1
+        servings:
+          type: integer
+          description: Nombre de portions affichées.
+          minimum: 1
+          maximum: 20
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecipeIngredient'
+          description: Quantités de référence par personne.
+          minItems: 1
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecipeStep'
+          description: Étapes ordonnées.
+          minItems: 1
+        allergens:
+          type: array
+          items:
+            $ref: '#/components/schemas/Allergen'
+          description: Allergènes identifiés ; liste non exhaustive en cas d’incertitude.
+          uniqueItems: true
+        allergen_information_complete:
+          type: boolean
+          description: False si composition inconnue ; ne garantit jamais l’absence de traces.
+        source:
+          $ref: '#/components/schemas/Source'
+        base_recipe_id:
+          type: string
+          description: ID du catalogue pour une adaptation ; null sinon.
+          format: uuid
+          nullable: true
+        plating_tips:
+          type: string
+          description: Dressage.
+        safety_warning:
+          type: string
+          description: Avertissement alimentaire à afficher.
+          minLength: 1
+        language:
+          $ref: '#/components/schemas/Language'
+    RecipePage:
+      type: object
+      description: ''
+      additionalProperties: false
+      required:
+      - items
+      - page
+      - page_size
+      - total
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Recipe'
+          description: Recettes du catalogue.
+        page:
+          type: integer
+          description: Page à partir de 1.
+          minimum: 1
+        page_size:
+          type: integer
+          description: Taille demandée.
+          minimum: 1
+          maximum: 50
+        total:
+          type: integer
+          description: Nombre de résultats filtrés.
+          minimum: 0
+    Budget:
+      type: object
+      description: ''
+      additionalProperties: false
+      required:
+      - min_mad
+      - max_mad
+      properties:
+        min_mad:
+          type: number
+          description: Budget minimal indicatif.
+          minimum: 0
+        max_mad:
+          type: number
+          description: Budget maximal indicatif ; doit être >= min_mad.
+          minimum: 0
+    SuggestionRequest:
+      type: object
+      description: 'Champs omis : cuisine/budget = null ; aversions/diets/equipment/exclude_recipe_ids = [] ; allow_missing_ingredients
+        = false ; limit = 3.'
+      additionalProperties: false
+      required:
+      - ingredients
+      - max_duration_minutes
+      - servings
+      - excluded_allergens
+      - language
+      properties:
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ingredient'
+          description: Liste confirmée, photo ou texte.
+          minItems: 1
+          maxItems: 100
+        cuisine:
+          type: string
+          description: Codes techniques proposés ; libellés traduits côté UI.
+          enum:
+          - moroccan
+          - spanish
+          - italian
+          - french
+          - asian
+          - lebanese
+          - other
+          nullable: true
+        max_duration_minutes:
+          type: integer
+          description: Temps choisi selon F4.
+          enum:
+          - 15
+          - 30
+          - 45
+          - 60
+          - 90
+        servings:
+          type: integer
+          description: Portions.
+          minimum: 1
+          maximum: 20
+        excluded_allergens:
+          type: array
+          items:
+            $ref: '#/components/schemas/Allergen'
+          description: Exclusions strictes.
+          uniqueItems: true
+        aversions:
+          type: array
+          items:
+            type: string
+            description: Nom/code à exclure.
+            minLength: 1
+          description: Aversions.
+        diets:
+          type: array
+          items:
+            $ref: '#/components/schemas/Diet'
+          description: Régimes demandés.
+          uniqueItems: true
+        allow_missing_ingredients:
+          type: boolean
+          description: Autoriser des achats complémentaires.
+          default: false
+        budget:
+          type: object
+          nullable: true
+          description: Budget indicatif pour les achats complémentaires. null = non renseigné.
+          properties:
+            min_mad:
+              type: number
+              description: Budget minimal indicatif.
+              minimum: 0
+            max_mad:
+              type: number
+              description: Budget maximal indicatif ; doit être >= min_mad.
+              minimum: 0
+          required:
+          - min_mad
+          - max_mad
+          additionalProperties: false
+        equipment:
+          type: array
+          items:
+            $ref: '#/components/schemas/Equipment'
+          description: Matériel disponible si renseigné.
+          uniqueItems: true
+        language:
+          $ref: '#/components/schemas/Language'
+        limit:
+          type: integer
+          description: Nombre de propositions souhaité.
+          minimum: 1
+          maximum: 3
+          default: 3
+        exclude_recipe_ids:
+          type: array
+          items:
+            type: string
+            description: Recette déjà présentée.
+            format: uuid
+          description: Pour Autre idée.
+          maxItems: 30
+    MissingIngredient:
+      type: object
+      description: ''
+      additionalProperties: false
+      required:
+      - name
+      - quantity
+      - unit
+      properties:
+        name:
+          type: string
+          description: Ingrédient manquant ou quantité insuffisante.
+        quantity:
+          type: number
+          description: Quantité manquante si connue.
+          minimum: 0
+          exclusiveMinimum: true
+          nullable: true
+        unit:
+          type: string
+          description: Unités normalisées ; conversion seulement entre unités compatibles.
+          enum:
+          - g
+          - kg
+          - ml
+          - l
+          - piece
+          - tsp
+          - tbsp
+          nullable: true
+    RecipeSuggestion:
+      type: object
+      description: ''
+      additionalProperties: false
+      required:
+      - recipe
+      - match_score
+      - missing_ingredients
+      - warnings
+      properties:
+        recipe:
+          $ref: '#/components/schemas/Recipe'
+        match_score:
+          type: number
+          description: Score de couverture des ingrédients requis, 0–100 ; pas une garantie de faisabilité.
+          minimum: 0
+          maximum: 100
+        missing_ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/MissingIngredient'
+          description: Achats nécessaires ; quantité inconnue autorisée.
+        warnings:
+          type: array
+          items:
+            type: string
+            description: Code machine.
+          description: Ex. QUANTITY_UNCONFIRMED, BUDGET_UNVERIFIED.
+    SuggestionResponse:
+      type: object
+      description: ''
+      additionalProperties: false
+      required:
+      - suggestions
+      - warnings
+      properties:
+        suggestions:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecipeSuggestion'
+          description: 0 à 3 résultats validés.
+          maxItems: 3
+        warnings:
+          type: array
+          items:
+            type: string
+            description: Code machine.
+          description: Ex. NO_MATCH, AI_UNAVAILABLE, PARTIAL_RESULTS.
+    CuisineItem:
+      type: object
+      description: ''
+      additionalProperties: false
+      required:
+      - code
+      - label
+      properties:
+        code:
+          $ref: '#/components/schemas/Cuisine'
+        label:
+          type: string
+          description: Libellé dans la langue demandée.
+    Advice:
+      type: object
+      description: Format public du Conseil du jour, conforme à l’exemple du contrat backend.
+      additionalProperties: false
+      required:
+      - categorie
+      - texte
+      properties:
+        categorie:
+          type: string
+          description: Code catégorie retourné par le backend (ex. CONSERVATION). Liste complète à confirmer.
+        texte:
+          type: string
+          description: Conseil traduit suivant le paramètre langue.
+    ErrorDetail:
+      type: object
+      description: ''
+      additionalProperties: false
+      required:
+      - code
+      - message
+      - field
+      properties:
+        code:
+          type: string
+          description: Code stable pour le frontend.
+        message:
+          type: string
+          description: Texte explicatif sans secret.
+        field:
+          type: string
+          description: Champ concerné ou null.
+          nullable: true
+    Error:
+      type: object
+      description: ''
+      additionalProperties: false
+      required:
+      - error
+      properties:
+        error:
+          type: object
+          required:
+          - code
+          - message
+          - details
+          - request_id
+          additionalProperties: false
+          properties:
+            code:
+              type: string
+              description: Code machine.
+            message:
+              type: string
+              description: Message compréhensible.
+            details:
+              type: array
+              items:
+                $ref: '#/components/schemas/ErrorDetail'
+              description: Détails de validation.
+            request_id:
+              type: string
+              description: Identifiant de corrélation.
+    SessionCreateRequest:
+      type: object
+      description: Création d’une session anonyme.
+      additionalProperties: false
+      required:
+      - device_id
+      properties:
+        device_id:
+          type: string
+          format: uuid
+          description: Identifiant local stable de l’appareil.
+    SessionResponse:
+      type: object
+      description: ''
+      additionalProperties: false
+      required:
+      - token
+      - remaining
+      properties:
+        token:
+          type: string
+          minLength: 1
+          description: 'Jeton opaque transmis via Authorization: Bearer. Ne pas journaliser.'
+        remaining:
+          type: integer
+          minimum: 0
+          description: Nombre de demandes IA encore autorisées.
+    SessionQuota:
+      type: object
+      description: ''
+      additionalProperties: false
+      required:
+      - remaining
+      properties:
+        remaining:
+          type: integer
+          minimum: 0
+          description: Nombre de demandes IA encore autorisées.
+    LegacyError:
+      type: object
+      description: Format historique documenté pour le quota ; autres usages à confirmer.
+      additionalProperties: false
+      required:
+      - detail
+      properties:
+        detail:
+          type: string
+          description: Message d’erreur backend.
+  securitySchemes:
+    SessionBearer:
+      type: http
+      scheme: bearer
+      description: Jeton de session anonyme retourné par POST /sessions. Ne pas supposer un JWT.
