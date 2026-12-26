@@ -3,7 +3,7 @@ from fastapi import APIRouter
 
 from app.schemas.cuisine import Cuisine, CuisineItem
 
-router = APIRouter(prefix="/api/cuisines", tags["Référentiels"])
+router = APIRouter(prefix="/api/cuisines", tags=["cuisines"])
 
 LABELS = {
     Cuisine.moroccan: {"fr": "Marocaine", "ar": "مغربي"},
@@ -15,9 +15,9 @@ LABELS = {
     Cuisine.other: {"fr": "Autre", "ar": "أخرى"},
 }
 
+
 @router.get("", response_model=list[CuisineItem])
 def list_cuisines(langue: Literal["fr", "ar"] = "fr"):
     return [
-        CuisineItem(code=code, label=labels[langue])
-        for code, labels in LABELS.items()
+        CuisineItem(code=code, label=labels[langue]) for code, labels in LABELS.items()
     ]
