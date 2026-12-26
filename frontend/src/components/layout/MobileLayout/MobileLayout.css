@@ -1,0 +1,20 @@
+.mobile-layout {
+  width: 100%;
+  max-width: var(--mobile-max-width);
+
+  min-height: 100dvh;
+
+  margin-inline: auto;
+
+  background: var(--color-background);
+}
+
+.mobile-layout__content {
+  min-height: 100dvh;
+
+  padding-bottom: calc(
+    var(--bottom-nav-height) +
+    env(safe-area-inset-bottom, 0px) +
+    var(--space-4)
+  );
+}
