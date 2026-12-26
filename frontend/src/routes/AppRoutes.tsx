@@ -1,0 +1,60 @@
+import { useState } from "react";
+
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import { MobileLayout } from "../components/layout/MobileLayout/MobileLayout";
+import { PlaceholderView } from "../views/PlaceholderView";
+import { OnboardingView } from "../views/Onboarding/OnboardingView";
+
+import {
+  hasCompletedOnboarding,
+  completeOnboarding,
+} from "../storage/onboardingStorage";
+
+export function AppRoutes() {
+  const [onboardingCompleted, setOnboardingCompleted] = useState(
+    hasCompletedOnboarding,
+  );
+
+  const handleOnboardingComplete = () => {
+    completeOnboarding();
+    setOnboardingCompleted(true);
+  };
+
+  return (
+    <Routes>
+      <Route
+        path="/onboarding"
+        element={
+          onboardingCompleted ? (
+            <Navigate to="/" replace />
+          ) : (
+            <OnboardingView onComplete={handleOnboardingComplete} />
+          )
+        }
+      />
+
+      <Route
+        element={
+          onboardingCompleted ? (
+            <MobileLayout />
+          ) : (
+            <Navigate to="/onboarding" replace />
+          )
+        }
+      >
+        <Route index element={<PlaceholderView title="Accueil" />} />
+
+        <Route path="explorer" element={<PlaceholderView title="Explorer" />} />
+
+        <Route path="frigo" element={<PlaceholderView title="Mon frigo" />} />
+
+        <Route path="carnet" element={<PlaceholderView title="Mon carnet" />} />
+
+        <Route path="profil" element={<PlaceholderView title="Profil" />} />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}

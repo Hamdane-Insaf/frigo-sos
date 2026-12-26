@@ -1,0 +1,123 @@
+.frigo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.4;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+/* Sizes */
+
+.frigo-button--sm {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: var(--font-size-sm);
+}
+
+.frigo-button--md {
+  min-height: 48px;
+  padding: 12px 20px;
+  font-size: var(--font-size-base);
+}
+
+.frigo-button--lg {
+  min-height: 56px;
+  padding: 14px 24px;
+  font-size: var(--font-size-lg);
+}
+
+/* Primary */
+
+.frigo-button--primary {
+  background: var(--color-primary);
+  color: var(--color-text);
+}
+
+.frigo-button--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+/* Secondary */
+
+.frigo-button--secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.frigo-button--secondary:hover:not(:disabled) {
+  background: var(--color-vanilla);
+}
+
+/* Ghost */
+
+.frigo-button--ghost {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.frigo-button--ghost:hover:not(:disabled) {
+  background: var(--color-vanilla);
+}
+
+/* Layout */
+
+.frigo-button--full {
+  width: 100%;
+}
+
+/* Interaction states */
+
+.frigo-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.frigo-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.frigo-button[aria-busy="true"] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Loading */
+
+.frigo-button__spinner {
+  flex-shrink: 0;
+  animation: button-spin 0.8s linear infinite;
+}
+
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frigo-button {
+    transition: none;
+  }
+
+  .frigo-button:active:not(:disabled) {
+    transform: none;
+  }
+
+  .frigo-button__spinner {
+    animation: none;
+  }
+}
