@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import sessions, conseil, cuisine
+from app.api import sessions, conseil, cuisine, recipes
 from app.core.config import settings
 from app.core.errors import register_error_handlers
 
@@ -23,6 +23,7 @@ app.include_router(sessions.router)
 app.include_router(conseil.router)
 app.include_router(conseil.admin_router)
 app.include_router(cuisine.router)
+app.include_router(recipes.router)
 
 
 @app.get("/health")
