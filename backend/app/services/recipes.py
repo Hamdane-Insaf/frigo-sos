@@ -4,11 +4,17 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import CatalogRecipe
-from app.schemas.recipe import (MissingIngredient, Recipe, RecipeSuggestion,
-                                SuggestionRequest)por 
+from app.schemas.recipe import (
+    MissingIngredient,
+    Recipe,
+    RecipeSuggestion,
+    SuggestionRequest,
+)
+
 
 def normalize(name: str) -> str:
     return name.strip().casefold().replace("œ", "oe")
+
 
 def is_safe(recipe: Recipe, req: SuggestionRequest) -> bool:
     if req.excluded_allergens and (
@@ -19,12 +25,16 @@ def is_safe(recipe: Recipe, req: SuggestionRequest) -> bool:
     names = [normalize(i.name) for i in recipe.ingredients]
     if any(normalize(a) in n for a in req.aversions if a.strip() for n in names):
         return False
-    return (recipe.language == req.language
-        and recipe.duration_minutes <= req.max_duration_minutes)
+    return (
+        recipe.language == req.language
+        and recipe.duration_minutes <= req.max_duration_minutes
+    )
+
 
 def match(recipe: Recipe, req: SuggestionRequest) -> RecipeSuggestion:
     stock = {
-        normalize(i.name): i for i in req.ingredients
+        normalize(i.name): i
+        for i in req.ingredients
         if i.expiry_date is None or i.expiry_date >= date.today()
     }
     required = [i for i in recipe.ingredients if not i.is_optional]
@@ -34,15 +44,18 @@ def match(recipe: Recipe, req: SuggestionRequest) -> RecipeSuggestion:
         needed = item.quantity_per_serving * req.servings
         owned = stock.get(normalize(item.name))
         if owned is None:
-            missing.append(MissingIngredient(
-                name=item.name, quantity=needed, unit=item.unit))
+            missing.append(
+                MissingIngredient(name=item.name, quantity=needed, unit=item.unit)
+            )
         elif owned.quantity is None or owned.unit != item.unit:
             warnings.add("QUANTITY_UNCONFIRMED")
             covered += 1
         elif owned.quantity < needed:
-            missing.append(MissingIngredient(
-                name=item.name, quantity=needed - owned.quantity,
-                unit=item.unit))
+            missing.append(
+                MissingIngredient(
+                    name=item.name, quantity=needed - owned.quantity, unit=item.unit
+                )
+            )
         else:
             covered += 1
 
@@ -59,9 +72,8 @@ def match(recipe: Recipe, req: SuggestionRequest) -> RecipeSuggestion:
         warnings=sorted(warnings),
     )
 
-def catalog_suggestions(
-    db: Session, req: SuggestionRequest
-) -> list[RecipeSuggestion]:
+
+def catalog_suggestions(db: Session, req: SuggestionRequest) -> list[RecipeSuggestion]:
     # Le catalogue n'indique pas les régimes : on ne peut rien garantir
     if req.diets:
         return []
