@@ -1,14 +1,16 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import sessions, conseil
+from app.api import sessions, conseil, cuisine
 from app.core.config import settings
-
+from app.core.errors import register_error_handlers
 
 app = FastAPI(
     title=settings.app_name,
     version="1.0.0",
 )
+
+register_error_handlers(app)
 
 app.add_middleware(
     CORSMiddleware,
@@ -20,6 +22,7 @@ app.add_middleware(
 app.include_router(sessions.router)
 app.include_router(conseil.router)
 app.include_router(conseil.admin_router)
+app.include_router(cuisine.router)
 
 
 @app.get("/health")
