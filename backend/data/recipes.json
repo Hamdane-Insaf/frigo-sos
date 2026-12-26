@@ -1,0 +1,56 @@
+[
+  {
+    "featured": true,
+    "recipe": {
+      "id": "0b0b2200-1111-4222-8333-123456789001",
+      "title": "Œufs à la tomate",
+      "description": "Plat simple à la poêle.",
+      "image_url": null,
+      "cuisine": "moroccan",
+      "difficulty": "easy",
+      "prep_minutes": 5,
+      "cook_minutes": 15,
+      "duration_minutes": 20,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": null,
+          "name": "tomate",
+          "quantity_per_serving": 1,
+          "unit": "piece",
+          "is_optional": false
+        },
+        {
+          "id": null,
+          "name": "œuf",
+          "quantity_per_serving": 2,
+          "unit": "piece",
+          "is_optional": false
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "instruction": "Couper les tomates.",
+          "duration_minutes": 5,
+          "temperature_celsius": null
+        },
+        {
+          "position": 2,
+          "instruction": "Cuire les tomates, ajouter les œufs et bien les cuire.",
+          "duration_minutes": 15,
+          "temperature_celsius": null
+        }
+      ],
+      "allergens": [
+        "egg"
+      ],
+      "allergen_information_complete": true,
+      "source": "catalog",
+      "base_recipe_id": null,
+      "plating_tips": "Servir chaud.",
+      "safety_warning": "Vérifiez les ingrédients et les emballages avant de cuisiner.",
+      "language": "fr"
+    }
+  }
+]
