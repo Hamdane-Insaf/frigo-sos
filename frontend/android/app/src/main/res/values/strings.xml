@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Frigo SOS</string>
+    <string name="title_activity_main">Frigo SOS</string>
+    <string name="package_name">com.frigosos.app</string>
+    <string name="custom_url_scheme">com.frigosos.app</string>
+</resources>
