@@ -1,0 +1,42 @@
+[
+  {
+    "categorie": "CONSERVATION",
+    "texte_francais": "Conservez les herbes fraîches au réfrigérateur dans un linge humide.",
+    "texte_arabe": "احفظ الأعشاب الطازجة في الثلاجة داخل قطعة قماش مبللة."
+  },
+  {
+    "categorie": "CONSERVATION",
+    "texte_francais": "Gardez les restes au réfrigérateur et consommez-les dans les 3 jours.",
+    "texte_arabe": "احفظ بقايا الطعام في الثلاجة وتناولها خلال 3 أيام."
+  },
+  {
+    "categorie": "SANTE",
+    "texte_francais": "Lavez-vous les mains au savon pendant 20 secondes avant de cuisiner.",
+    "texte_arabe": "اغسل يديك بالصابون لمدة 20 ثانية قبل الطبخ."
+  },
+  {
+    "categorie": "SANTE",
+    "texte_francais": "Utilisez des planches différentes pour la viande crue et les légumes.",
+    "texte_arabe": "استعمل لوح تقطيع للحم النيئ وآخر للخضر."
+  },
+  {
+    "categorie": "INGREDIENT",
+    "texte_francais": "Les lentilles sont riches en fibres et en protéines végétales.",
+    "texte_arabe": "العدس غني بالألياف والبروتينات النباتية."
+  },
+  {
+    "categorie": "INGREDIENT",
+    "texte_francais": "Les tomates entières gardent plus de goût à température ambiante.",
+    "texte_arabe": "تحافظ الطماطم الكاملة على نكهتها أكثر في درجة حرارة الغرفة."
+  },
+  {
+    "categorie": "ASTUCE",
+    "texte_francais": "Salez petit à petit et goûtez au fur et à mesure.",
+    "texte_arabe": "أضف الملح تدريجياً وتذوق أثناء الطبخ."
+  },
+  {
+    "categorie": "ASTUCE",
+    "texte_francais": "Congelez le pain en tranches pour ne sortir que le nécessaire.",
+    "texte_arabe": "جمّد الخبز مقطعاً إلى شرائح لتخرج منه ما تحتاجه فقط."
+  }
+]

@@ -1,0 +1,139 @@
+.bottom-nav {
+  position: fixed;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  right: 0;
+  z-index: 100;
+
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+
+  width: calc(100% - 32px);
+  max-width: calc(var(--mobile-max-width) - 32px);
+  height: 64px;
+
+  margin-inline: auto;
+  padding: 0 6px;
+
+  /* Glass effect */
+  background: rgb(255 255 255 / 75%);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: var(--radius-full);
+
+  box-shadow:
+    0 4px 20px rgb(64 55 43 / 8%),
+    0 0 0 1px rgb(64 55 43 / 5%);
+}
+
+.bottom-nav__item {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 44px;
+
+  color: var(--color-text-muted);
+
+  transition: color var(--transition-fast);
+}
+
+.bottom-nav__icon {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+}
+
+/* Visually hidden labels — accessibility */
+
+.bottom-nav__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Active item */
+
+.bottom-nav__item--active {
+  color: var(--color-text);
+}
+
+.bottom-nav__item--active:not(
+  .bottom-nav__item--featured
+) .bottom-nav__icon::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+
+  width: 16px;
+  height: 3px;
+
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+/* Central fridge button */
+
+.bottom-nav__item--featured .bottom-nav__icon {
+  width: 52px;
+  height: 52px;
+
+  background: var(--color-primary);
+  color: var(--color-text);
+
+  border-radius: 18px;
+
+  transform: translateY(-8px);
+
+  box-shadow: 0 4px 12px rgb(255 198 45 / 25%);
+
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+/* Active fridge */
+
+.bottom-nav__item--featured.bottom-nav__item--active
+.bottom-nav__icon {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* Press interaction */
+
+.bottom-nav__item--featured:active .bottom-nav__icon {
+  transform: translateY(-8px) scale(0.95);
+}
+
+@media (hover: hover) {
+  .bottom-nav__item:hover {
+    color: var(--color-text);
+  }
+
+  .bottom-nav__item--featured:hover .bottom-nav__icon {
+    background: var(--color-primary-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav__item,
+  .bottom-nav__item--featured .bottom-nav__icon {
+    transition: none;
+  }
+}

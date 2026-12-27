@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     limit_window_hours: int = 24
     session_hours: int = 24
     cors_origins: list[str] = ["http://localhost:5173"]
+    admin_api_key: str | None = None
 
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
