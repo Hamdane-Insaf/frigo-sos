@@ -41,3 +41,24 @@ def remaining(db: Session, device_hash: str) -> int:
     reset_it_expired(db, device_hash)
     quota = db.get(Quota, device_hash)
     return max(settings.request_limit - quota.used, 0)
+
+
+def consume(db: Session, device_hash: str) -> bool:
+    ensure_quota(db, device_hash)
+    reset_it_expired(db, device_hash)
+    result = db.execute(
+        update(Quota)
+        .where(Quota.device_hash == device_hash, Quota.used < settings.request_limit)
+        .values(used=Quota.used + 1)
+    )
+    db.commit()
+    return result.rowcount == 1
+
+
+def refund(db: Session, device_hash: str) -> None:
+    db.execute(
+        update(Quota)
+        .where(Quota.device_hash == device_hash, Quota.used > 0)
+        .values(used=Quota.used - 1)
+    )
+    db.commit()
