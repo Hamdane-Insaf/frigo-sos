@@ -1,0 +1,103 @@
+name: Security - DAST
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+
+  pull_request:
+    branches:
+      - main
+      - dev
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zap-dast:
+    name: OWASP ZAP DAST Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      APP_ENV: test
+      DATABASE_URL: "sqlite:///:memory:"
+      AI_BASE_URL: "http://127.0.0.1:9"
+      AI_API_KEY: "dast-test-key"
+      AI_MODEL: "dast-test-model"
+      ADMIN_API_KEY: "dast-test-admin"
+      CORS_ORIGINS: '["http://localhost:5173"]'
+      ZAP_IMAGE: "ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+
+      - name: Install backend dependencies
+        run: python -m pip install -r backend/requirements.txt
+
+      - name: Pull OWASP ZAP image
+        run: docker pull "$ZAP_IMAGE"
+
+      - name: Start API and run DAST scan
+        working-directory: backend
+        shell: bash
+        run: |
+          install -d -m 0777 "$RUNNER_TEMP/zap-reports"
+
+          python -m uvicorn app.main:app \
+            --host 127.0.0.1 \
+            --port 8010 \
+            > "$RUNNER_TEMP/dast-api.log" 2>&1 &
+
+          API_PID=$!
+          trap 'kill "$API_PID" 2>/dev/null || true' EXIT
+
+          READY=0
+
+          for attempt in {1..30}; do
+            if curl --fail --silent --max-time 3 \
+              http://127.0.0.1:8010/health; then
+              READY=1
+              break
+            fi
+            sleep 2
+          done
+
+          if [ "$READY" -ne 1 ]; then
+            cat "$RUNNER_TEMP/dast-api.log"
+            exit 1
+          fi
+
+          docker run --rm \
+            --network host \
+            -v "$RUNNER_TEMP/zap-reports:/zap/wrk:rw" \
+            "$ZAP_IMAGE" \
+            zap-baseline.py \
+            -t http://127.0.0.1:8010/docs \
+            --autooff \
+            -m 1 \
+            -T 5 \
+            -r zap-report.html \
+            -J zap-report.json
+
+      - name: Upload DAST reports
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: zap-dast-reports
+          path: |
+            ${{ runner.temp }}/zap-reports/zap-report.html
+            ${{ runner.temp }}/zap-reports/zap-report.json
+          retention-days: 7
+          if-no-files-found: warn
