@@ -1,0 +1,179 @@
+
+.home-discovery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.home-discovery__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.home-discovery__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 5vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+
+/* International cuisines */
+
+.cuisine-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.cuisine-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+
+  min-width: 0;
+
+  color: var(--color-text);
+  text-decoration: none;
+
+  transition: transform var(--transition-fast);
+}
+
+.cuisine-card__visual {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.cuisine-card__backdrop {
+  position: absolute;
+
+  width: 85%;
+  aspect-ratio: 1;
+
+  background: var(--color-illustration-backdrop);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.cuisine-card__image {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.cuisine-card__name {
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+
+/* Recipe ideas */
+
+.recipe-ideas__shuffle {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+
+  background: var(--color-vanilla);
+  color: var(--color-text);
+
+  border: 0;
+  border-radius: 50%;
+
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.recipe-ideas__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.recipe-idea {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+
+  min-height: 7rem;
+  padding: var(--space-3);
+
+  background: linear-gradient(
+    145deg,
+    var(--color-vanilla),
+    var(--color-surface)
+  );
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.recipe-idea__cuisine {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.recipe-idea__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+}
+
+.recipe-idea svg {
+  align-self: flex-end;
+  margin-top: auto;
+}
+
+/* Touch interactions */
+
+.cuisine-card:active,
+.recipe-ideas__shuffle:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuisine-card,
+  .recipe-ideas__shuffle {
+    transition: none;
+  }
+
+  .cuisine-card:active,
+  .recipe-ideas__shuffle:active {
+    transform: none;
+  }
+}
+
+.home-discovery__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+
+  text-decoration: none;
+}
