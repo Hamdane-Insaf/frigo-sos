@@ -7,6 +7,7 @@ import { PlaceholderView } from "../views/PlaceholderView";
 import { OnboardingView } from "../views/Onboarding/OnboardingView";
 import { HomeView } from "../views/Home/HomeView";
 import { ExplorerView } from "../views/Explorer/ExplorerView";
+import { RecipeDetailsView } from "../views/RecipeDetails/RecipeDetailsView";
 
 import {
   hasCompletedOnboarding,
@@ -48,11 +49,7 @@ export function AppRoutes() {
         <Route index element={<HomeView />} />
 
         <Route path="explorer" element={<ExplorerView />} />
-
-        <Route
-          path="recettes/:recipeId"
-          element={<PlaceholderView title="Fiche recette" />}
-        />
+        <Route path="recettes/:recipeId" element={<RecipeDetailsView />} />
 
         <Route path="frigo" element={<PlaceholderView title="Mon frigo" />} />
 

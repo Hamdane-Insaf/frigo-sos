@@ -1,0 +1,102 @@
+.recipe-ingredients {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.recipe-ingredients__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.recipe-ingredients__header h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  color: var(--color-text);
+}
+
+.recipe-ingredients__count {
+  padding: var(--space-1) var(--space-3);
+
+  background: var(--color-vanilla);
+  color: var(--color-text);
+
+  border-radius: var(--radius-full);
+
+  font-size: var(--font-size-xs);
+}
+
+.recipe-ingredients__list {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.recipe-ingredients__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+
+  padding: var(--space-3) 0;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.recipe-ingredients__item:last-child {
+  border-bottom: 0;
+}
+
+.recipe-ingredients__icon {
+  display: grid;
+  place-items: center;
+
+  width: 2.5rem;
+  height: 2.5rem;
+
+  flex-shrink: 0;
+
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  color: var(--color-text-muted);
+}
+
+.recipe-ingredients__name {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.recipe-ingredients__name strong {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.recipe-ingredients__name span {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.recipe-ingredients__quantity {
+  flex-shrink: 0;
+
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

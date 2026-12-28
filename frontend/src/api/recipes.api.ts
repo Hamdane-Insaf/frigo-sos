@@ -91,3 +91,18 @@ export function listRecipes({
     { signal },
   );
 }
+
+export function getRecipe(
+  recipeId: string,
+  language: Language = "fr",
+  signal?: AbortSignal,
+): Promise<ApiRecipe> {
+  const params = new URLSearchParams({
+    langue: language,
+  });
+
+  return apiRequest<ApiRecipe>(
+    `/recipes/${encodeURIComponent(recipeId)}?${params.toString()}`,
+    { signal },
+  );
+}
