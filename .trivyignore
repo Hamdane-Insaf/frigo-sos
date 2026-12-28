@@ -1,0 +1,3 @@
+# BusyBox wget (reprise FTP) : non utilise par le conteneur PostgreSQL.
+# A retirer quand l'image postgres:17-alpine integrera busybox 1.38.0-r12.
+CVE-2026-124747 exp:2027-01-15
