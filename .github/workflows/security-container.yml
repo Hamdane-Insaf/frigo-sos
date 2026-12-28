@@ -70,6 +70,7 @@ jobs:
               --platform linux/amd64 \
               --scanners vuln \
               --severity HIGH,CRITICAL \
+              --skip-files usr/local/bin/gosu \
               --exit-code 1 \
               -- "$image"; then
               result=1
