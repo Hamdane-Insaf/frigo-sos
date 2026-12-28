@@ -1,0 +1,132 @@
+.explorer-view {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-6);
+  padding: var(--page-padding);
+
+  min-width: 0;
+
+  background: var(--color-background);
+}
+
+.explorer-view__header h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.875rem, 8vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+
+  color: var(--color-text);
+}
+
+.explorer-view__results {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-4);
+}
+
+.explorer-view__results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-2);
+}
+
+.explorer-view__results-header h2 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.explorer-view__results-header > span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.explorer-view__grid,
+.explorer-view__skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: var(--space-4);
+}
+
+.explorer-view__skeleton {
+  aspect-ratio: 0.85;
+
+  background: var(--color-illustration-backdrop);
+  border-radius: var(--radius-lg);
+
+  animation: explorer-pulse 1.4s ease-in-out infinite;
+}
+
+.explorer-view__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-3);
+  padding: var(--space-6);
+
+  min-height: 14rem;
+
+  text-align: center;
+
+  background: none;
+  border: none;
+  border-radius: var(--radius-lg);
+}
+
+.explorer-view__empty > svg {
+  color: var(--color-text-muted);
+}
+
+.explorer-view__empty h3 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+.explorer-view__empty p {
+  max-width: 18rem;
+
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.explorer-view__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: var(--space-2);
+}
+
+.explorer-view__pagination > span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes explorer-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explorer-view__skeleton {
+    animation: none;
+  }
+}
