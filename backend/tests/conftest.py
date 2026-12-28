@@ -28,7 +28,7 @@ from app.core.database import Base, SessionLocal, engine  # noqa: E402
 import app.models  # noqa: E402,F401
 
 
-@pytest.fixture(autouse=True)
+@pytest.fixture
 def clean_db():
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
@@ -36,7 +36,7 @@ def clean_db():
 
 
 @pytest.fixture
-def client():
+def client(clean_db):
     from app.main import app as api
 
     with TestClient(api) as c:
@@ -44,6 +44,6 @@ def client():
 
 
 @pytest.fixture
-def db():
+def db(clean_db):
     with SessionLocal() as session:
         yield session
