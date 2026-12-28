@@ -5,13 +5,16 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api import sessions, conseil, cuisine, recipes, ingredients
 from app.core.config import settings
 from app.core.errors import register_error_handlers
+from app.core.docs import register_docs
 
 app = FastAPI(
     title=settings.app_name,
     version="1.0.0",
+    docs_url=None,
 )
 
 register_error_handlers(app)
+register_docs(app) 
 
 app.add_middleware(
     CORSMiddleware,
