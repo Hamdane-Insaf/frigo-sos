@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "api:types": "npm exec --yes --package=typescript@5.9.3 --package=openapi-typescript@7.13.0 -- openapi-typescript ../docs/api/openapi.yaml -o src/api/generated/schema.ts"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.1",
