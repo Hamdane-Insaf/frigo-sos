@@ -15,7 +15,7 @@ def ajouter_recette(db, titre="Omelette", ingredient="oeuf", **changes):
         "ingredients": [{"id": None, "name": ingredient, "quantity_per_serving": 2,
                          "unit": "piece", "is_optional": False}],
         "steps": [{"position": 1, "instruction": "Cuire", "duration_minutes": 10,
-                   "temperature_celsius": None}],
+                  "temperature_celsius": None, "timer_enabled": True}],
         "allergens": [], "allergen_information_complete": True,
         "source": "catalog", "base_recipe_id": None, "plating_tips": "Servir chaud",
         "safety_warning": "Bien cuire", "language": "fr",

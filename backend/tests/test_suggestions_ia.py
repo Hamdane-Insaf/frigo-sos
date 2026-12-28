@@ -20,7 +20,7 @@ def recette(titre, ingredient="tomate", **changes):
         "ingredients": [{"id": None, "name": ingredient, "quantity_per_serving": 1,
                          "unit": "piece", "is_optional": False}],
         "steps": [{"position": 1, "instruction": "Cuire", "duration_minutes": 10,
-                   "temperature_celsius": None}],
+                  "temperature_celsius": None, "timer_enabled": True}],
         "allergens": [], "allergen_information_complete": True,
         "source": "generated", "base_recipe_id": None, "plating_tips": "Servir",
         "safety_warning": "Bien cuire", "language": "fr",
