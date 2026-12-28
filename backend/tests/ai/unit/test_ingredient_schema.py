@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from app.ai.schemas.ingredient import (
+from app.schemas.ingredient import (
     DetectedIngredient,
     RecognitionResponse,
 )
