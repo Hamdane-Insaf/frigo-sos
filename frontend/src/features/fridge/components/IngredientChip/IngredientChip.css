@@ -1,0 +1,57 @@
+.ingredient-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  max-width: 100%;
+  padding: 0.35rem 0.5rem 0.35rem 0.875rem;
+
+  background: var(--color-vanilla);
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+.ingredient-chip__name {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.ingredient-chip__action {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+
+  padding: 0;
+
+  background: transparent;
+  color: var(--color-text-muted);
+
+  border: 0;
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.ingredient-chip__action:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.ingredient-chip__remove:hover {
+  color: #a34738;
+}
+
+.ingredient-chip__action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

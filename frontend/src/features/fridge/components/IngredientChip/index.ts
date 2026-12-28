@@ -1,0 +1,1 @@
+export { IngredientChip } from "./IngredientChip";

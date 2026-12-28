@@ -1,0 +1,81 @@
+name: Security - Container Scanning
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+
+  pull_request:
+    branches:
+      - main
+      - dev
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  container-security:
+    name: Trivy Container Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install and verify Trivy
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/trivy"
+          cd "$RUNNER_TEMP/trivy"
+
+          version="0.77.0"
+          archive="trivy_${version}_Linux-64bit.tar.gz"
+          checksums="trivy_${version}_checksums.txt"
+          url="https://github.com/aquasecurity/trivy/releases/download/v${version}"
+
+          curl -fsSL --retry 3 "$url/$checksums" -o "$checksums"
+
+          echo "8bae635124385ea8e63dfbf5308ea30df8de6326a01be38368360b67de65977a  $checksums" | sha256sum -c -
+
+          curl -fsSL --retry 3 "$url/$archive" -o "$archive"
+
+          awk -v file="$archive" '$2 == file || $2 == "*" file' "$checksums" | sha256sum -c -
+
+          tar -xzf "$archive" trivy
+
+          echo "$RUNNER_TEMP/trivy" >> "$GITHUB_PATH"
+
+      - name: Verify Trivy version
+        run: trivy --version
+
+      - name: Build Docker Compose images
+        run: docker compose --env-file .env.example -f docker-compose.yml build --pull
+
+      - name: Scan Docker Compose images
+        shell: bash
+        run: |
+          images=$(docker compose --env-file .env.example -f docker-compose.yml config --images | sort -u)
+          test -n "$images"
+
+          result=0
+
+          while IFS= read -r image; do
+            echo "Scanning image: $image"
+
+            if ! trivy image \
+              --image-src docker \
+              --scanners vuln \
+              --severity HIGH,CRITICAL \
+              --exit-code 1 \
+              -- "$image"; then
+              result=1
+            fi
+          done <<< "$images"
+
+          exit "$result"

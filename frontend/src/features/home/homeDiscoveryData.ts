@@ -1,80 +1,76 @@
-
 import morocco from "../../assets/home/cuisines/morocco.webp";
 import italy from "../../assets/home/cuisines/italy.webp";
 import japan from "../../assets/home/cuisines/japan.webp";
+import spain from "../../assets/home/cuisines/spain.webp";
+import france from "../../assets/home/cuisines/france.webp";
+import lebanon from "../../assets/home/cuisines/lebanon.webp";
+
+import type { CuisineCode } from "../../api/recipes.api";
+
 import type { RecipePreview } from "../../types/recipe";
 
-export const cuisines = [
+interface CuisineCategory {
+  id: CuisineCode;
+  name: string;
+  image: string;
+}
+
+export const cuisines: CuisineCategory[] = [
   {
-    id: "marocaine",
+    id: "moroccan",
     name: "Marocaine",
     image: morocco,
   },
   {
-    id: "italienne",
+    id: "italian",
     name: "Italienne",
     image: italy,
   },
   {
-    id: "japonaise",
-    name: "Japonaise",
+    id: "asian",
+    name: "Asiatique",
     image: japan,
   },
-] as const;
-
-export type RecipeIdea = RecipePreview;
-
-// Temporary local suggestions.
-// Will be replaced by the recipe service.
-
-const recipeIdeas: RecipeIdea[] = [
   {
-    id: "1",
-    title: "Chakchouka",
-    cuisine: "Maghrébine",
+    id: "spanish",
+    name: "Espagnole",
+    image: spain,
   },
   {
-    id: "2",
-    title: "Pâtes aux champignons",
-    cuisine: "Italienne",
+    id: "french",
+    name: "Française",
+    image: france,
   },
   {
-    id: "3",
-    title: "Riz sauté aux légumes",
-    cuisine: "Inspirée de l'Asie",
-  },
-  {
-    id: "4",
-    title: "Tajine de légumes",
-    cuisine: "Marocaine",
-  },
-  {
-    id: "5",
-    title: "Risotto aux champignons",
-    cuisine: "Italienne",
-  },
-  {
-    id: "6",
-    title: "Okonomiyaki",
-    cuisine: "Japonaise",
+    id: "lebanese",
+    name: "Libanaise",
+    image: lebanon,
   },
 ];
 
 export function getRecipeIdeas(
+  recipes: RecipePreview[],
   excludedIds: string[] = [],
-): RecipeIdea[] {
-  const pool = recipeIdeas.filter(
+): RecipePreview[] {
+  const preferred = recipes.filter(
     (recipe) => !excludedIds.includes(recipe.id),
   );
 
-  const selection: RecipeIdea[] = [];
+  const remaining = recipes.filter(
+    (recipe) => excludedIds.includes(recipe.id),
+  );
 
-  while (selection.length < 2 && pool.length > 0) {
-    const index = Math.floor(Math.random() * pool.length);
-    const [recipe] = pool.splice(index, 1);
+  const selection: RecipePreview[] = [];
 
-    if (recipe) {
-      selection.push(recipe);
+  for (const pool of [preferred, remaining]) {
+    while (selection.length < 2 && pool.length > 0) {
+      const index = Math.floor(Math.random() * pool.length);
+
+      const [recipe] = pool.splice(index, 1);
+
+      if (recipe) {
+        selection.push(recipe);
+      }
     }
   }
 

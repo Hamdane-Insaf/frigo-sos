@@ -6,6 +6,7 @@ import { MobileLayout } from "../components/layout/MobileLayout/MobileLayout";
 import { PlaceholderView } from "../views/PlaceholderView";
 import { OnboardingView } from "../views/Onboarding/OnboardingView";
 import { HomeView } from "../views/Home/HomeView";
+import { FridgeView } from "../views/Fridge/FridgeView";
 
 import {
   hasCompletedOnboarding,
@@ -48,7 +49,7 @@ export function AppRoutes() {
 
         <Route path="explorer" element={<PlaceholderView title="Explorer" />} />
 
-        <Route path="frigo" element={<PlaceholderView title="Mon frigo" />} />
+        <Route path="frigo" element={<FridgeView />} />
 
         <Route path="carnet" element={<PlaceholderView title="Mon carnet" />} />
 

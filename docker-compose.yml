@@ -1,7 +1,9 @@
 
 services:
   db:
-    image: postgres:17
+    build: ./docker/postgres
+    image: frigo-sos-db:17
+    pull_policy: build
     container_name: frigo_sos_db
     restart: unless-stopped
 
