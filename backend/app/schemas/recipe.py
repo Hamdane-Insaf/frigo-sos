@@ -2,7 +2,7 @@ from datetime import date
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.schemas.cuisine import Cuisine
 
@@ -46,6 +46,13 @@ class RecipeStep(Strict):
     instruction: str = Field(min_length=1)
     duration_minutes: int | None = Field(ge=0)
     temperature_celsius: float | None
+    timer_enabled: bool
+
+    @model_validator(mode="after")
+    def check_timer(self):
+        if self.timer_enabled and not self.duration_minutes:
+            raise ValueError("Un minuteur exige une durée supérieure à 0")
+        return self
 
 
 class Recipe(Strict):

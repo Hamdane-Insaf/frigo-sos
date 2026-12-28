@@ -33,13 +33,15 @@
           "position": 1,
           "instruction": "Couper les tomates.",
           "duration_minutes": 5,
-          "temperature_celsius": null
+          "temperature_celsius": null,
+          "timer_enabled": false
         },
         {
           "position": 2,
           "instruction": "Cuire les tomates, ajouter les œufs et bien les cuire.",
           "duration_minutes": 15,
-          "temperature_celsius": null
+          "temperature_celsius": null,
+          "timer_enabled": true
         }
       ],
       "allergens": [
