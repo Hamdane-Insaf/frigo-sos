@@ -54,6 +54,9 @@ jobs:
       - name: Verify Trivy version
         run: trivy --version
 
+      - name: Build Docker Compose images
+        run: docker compose --env-file .env.example -f docker-compose.yml build --pull
+
       - name: Scan Docker Compose images
         shell: bash
         run: |
@@ -66,11 +69,9 @@ jobs:
             echo "Scanning image: $image"
 
             if ! trivy image \
-              --image-src remote \
-              --platform linux/amd64 \
+              --image-src docker \
               --scanners vuln \
               --severity HIGH,CRITICAL \
-              --skip-files usr/local/bin/gosu \
               --exit-code 1 \
               -- "$image"; then
               result=1
