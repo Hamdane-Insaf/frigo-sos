@@ -1,0 +1,897 @@
+{
+  "timestamp_utc": "20261228_145645",
+  "summaries": {
+    "gemini-3.5-flash-lite": {
+      "total_cases": 10,
+      "successful_cases": 9,
+      "failed_cases": 1,
+      "success_rate": 0.9,
+      "average_precision": 0.8598,
+      "average_recall": 0.9024,
+      "average_f1_score": 0.8764,
+      "average_latency": 5.267
+    },
+    "gemini-3.1-flash-lite": {
+      "total_cases": 10,
+      "successful_cases": 8,
+      "failed_cases": 2,
+      "success_rate": 0.8,
+      "average_precision": 0.8532,
+      "average_recall": 0.933,
+      "average_f1_score": 0.8804,
+      "average_latency": 3.843
+    }
+  },
+  "results": [
+    {
+      "case_id": "IMG-001",
+      "model": "gemini-3.5-flash-lite",
+      "type": "image",
+      "expected": [
+        "carotte",
+        "celeri",
+        "pomme",
+        "poire",
+        "citron",
+        "melon",
+        "pates",
+        "tomate",
+        "viande",
+        "raisin",
+        "brocoli",
+        "poivron",
+        "yaourt",
+        "lait",
+        "pruneau",
+        "jus d'orange"
+      ],
+      "success": true,
+      "latency_seconds": 5.208,
+      "raw_response": "{\n  \"ingredients\": [\n    \"eau\",\n    \"carotte\",\n    \"céleri\",\n    \"lait\",\n    \"jus\",\n    \"huile\",\n    \"pomme\",\n    \"poire\",\n    \"citron\",\n    \"pâte\",\n    \"melon\",\n    \"dinde\",\n    \"fromage\",\n    \"confiture\",\n    \"pruneau\",\n    \"raisin\",\n    \"beurre de cacahuète\",\n    \"thon\",\n    \"brocoli\",\n    \"poivron\",\n    \"tomate\"\n  ]\n}",
+      "predicted": [
+        "eau",
+        "carotte",
+        "céleri",
+        "lait",
+        "jus",
+        "huile",
+        "pomme",
+        "poire",
+        "citron",
+        "pâte",
+        "melon",
+        "dinde",
+        "fromage",
+        "confiture",
+        "pruneau",
+        "raisin",
+        "beurre de cacahuète",
+        "thon",
+        "brocoli",
+        "poivron",
+        "tomate"
+      ],
+      "metrics": {
+        "true_positives": 12,
+        "false_positives": 9,
+        "false_negatives": 4,
+        "precision": 0.5714,
+        "recall": 0.75,
+        "f1_score": 0.6486,
+        "correct": [
+          "brocoli",
+          "carotte",
+          "celeri",
+          "citron",
+          "lait",
+          "melon",
+          "poire",
+          "poivron",
+          "pomme",
+          "pruneau",
+          "raisin",
+          "tomate"
+        ],
+        "missing": [
+          "jus d'orange",
+          "pates",
+          "viande",
+          "yaourt"
+        ],
+        "unexpected": [
+          "beurre de cacahuete",
+          "confiture",
+          "dinde",
+          "eau",
+          "fromage",
+          "huile",
+          "jus",
+          "pate",
+          "thon"
+        ]
+      },
+      "input_tokens": 1285,
+      "output_tokens": 140,
+      "total_tokens": 1425
+    },
+    {
+      "case_id": "IMG-002",
+      "model": "gemini-3.5-flash-lite",
+      "type": "image",
+      "expected": [
+        "tomate",
+        "poivron",
+        "concombre",
+        "laitue",
+        "oeuf",
+        "radis",
+        "sandwich"
+      ],
+      "success": true,
+      "latency_seconds": 1.823,
+      "raw_response": "{\n  \"ingredients\": [\n    \"tomate\",\n    \"salade\",\n    \"poivron\",\n    \"oeuf\",\n    \"lait\",\n    \"banane\",\n    \"raisin\",\n    \"radis\",\n    \"sandwich\",\n    \"bouteille\"\n  ]\n}",
+      "predicted": [
+        "tomate",
+        "salade",
+        "poivron",
+        "oeuf",
+        "lait",
+        "banane",
+        "raisin",
+        "radis",
+        "sandwich",
+        "bouteille"
+      ],
+      "metrics": {
+        "true_positives": 5,
+        "false_positives": 5,
+        "false_negatives": 2,
+        "precision": 0.5,
+        "recall": 0.7143,
+        "f1_score": 0.5882,
+        "correct": [
+          "oeuf",
+          "poivron",
+          "radis",
+          "sandwich",
+          "tomate"
+        ],
+        "missing": [
+          "concombre",
+          "laitue"
+        ],
+        "unexpected": [
+          "banane",
+          "bouteille",
+          "lait",
+          "raisin",
+          "salade"
+        ]
+      },
+      "input_tokens": 1285,
+      "output_tokens": 73,
+      "total_tokens": 1358
+    },
+    {
+      "case_id": "IMG-003",
+      "model": "gemini-3.5-flash-lite",
+      "type": "image",
+      "expected": [
+        "tomate",
+        "fromage",
+        "raisin",
+        "citron",
+        "carotte",
+        "orange",
+        "oeuf"
+      ],
+      "success": false,
+      "error_type": "ServerError",
+      "error_code": 503,
+      "latency_seconds": 9.362
+    },
+    {
+      "case_id": "IMG-004",
+      "model": "gemini-3.5-flash-lite",
+      "type": "image",
+      "expected": [
+        "aubergine",
+        "tomate",
+        "chou",
+        "laitue",
+        "poivron",
+        "concombre",
+        "oignon",
+        "betterave",
+        "carotte",
+        "ciboulette"
+      ],
+      "success": true,
+      "latency_seconds": 9.525,
+      "raw_response": "{\n  \"ingredients\": [\n    \"aubergine\",\n    \"fenouil\",\n    \"laitue\",\n    \"ciboule\",\n    \"tomate\",\n    \"chou\",\n    \"poivron\",\n    \"concombre\",\n    \"oignon rouge\",\n    \"carotte\",\n    \"betterave\",\n    \"salade\"\n  ]\n}",
+      "predicted": [
+        "aubergine",
+        "fenouil",
+        "laitue",
+        "ciboule",
+        "tomate",
+        "chou",
+        "poivron",
+        "concombre",
+        "oignon rouge",
+        "carotte",
+        "betterave",
+        "salade"
+      ],
+      "metrics": {
+        "true_positives": 8,
+        "false_positives": 4,
+        "false_negatives": 2,
+        "precision": 0.6667,
+        "recall": 0.8,
+        "f1_score": 0.7273,
+        "correct": [
+          "aubergine",
+          "betterave",
+          "carotte",
+          "chou",
+          "concombre",
+          "laitue",
+          "poivron",
+          "tomate"
+        ],
+        "missing": [
+          "ciboulette",
+          "oignon"
+        ],
+        "unexpected": [
+          "ciboule",
+          "fenouil",
+          "oignon rouge",
+          "salade"
+        ]
+      },
+      "input_tokens": 1285,
+      "output_tokens": 91,
+      "total_tokens": 1376
+    },
+    {
+      "case_id": "IMG-005",
+      "model": "gemini-3.5-flash-lite",
+      "type": "image",
+      "expected": [
+        "tomate",
+        "concombre",
+        "oignon",
+        "piment",
+        "carotte",
+        "ail",
+        "pomme de terre"
+      ],
+      "success": true,
+      "latency_seconds": 15.208,
+      "raw_response": "{\n  \"ingredients\": [\n    \"tomate\",\n    \"oignon\",\n    \"carotte\",\n    \"concombre\",\n    \"piment\",\n    \"pomme de terre\"\n  ]\n}",
+      "predicted": [
+        "tomate",
+        "oignon",
+        "carotte",
+        "concombre",
+        "piment",
+        "pomme de terre"
+      ],
+      "metrics": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1_score": 0.9231,
+        "correct": [
+          "carotte",
+          "concombre",
+          "oignon",
+          "piment",
+          "pomme de terre",
+          "tomate"
+        ],
+        "missing": [
+          "ail"
+        ],
+        "unexpected": []
+      },
+      "input_tokens": 1269,
+      "output_tokens": 51,
+      "total_tokens": 1320
+    },
+    {
+      "case_id": "IMG-006",
+      "model": "gemini-3.5-flash-lite",
+      "type": "image",
+      "expected": [
+        "citron"
+      ],
+      "success": true,
+      "latency_seconds": 6.216,
+      "raw_response": "{\n  \"ingredients\": [\n    \"citron\"\n  ]\n}",
+      "predicted": [
+        "citron"
+      ],
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "correct": [
+          "citron"
+        ],
+        "missing": [],
+        "unexpected": []
+      },
+      "input_tokens": 1269,
+      "output_tokens": 18,
+      "total_tokens": 1287
+    },
+    {
+      "case_id": "TXT-001",
+      "model": "gemini-3.5-flash-lite",
+      "type": "text",
+      "expected": [
+        "tomate",
+        "oeuf",
+        "oignon"
+      ],
+      "success": true,
+      "latency_seconds": 1.925,
+      "raw_response": "{\n  \"ingredients\": [\n    \"tomate\",\n    \"oeuf\",\n    \"oignon\"\n  ]\n}",
+      "predicted": [
+        "tomate",
+        "oeuf",
+        "oignon"
+      ],
+      "metrics": {
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "correct": [
+          "oeuf",
+          "oignon",
+          "tomate"
+        ],
+        "missing": [],
+        "unexpected": []
+      },
+      "input_tokens": 226,
+      "output_tokens": 30,
+      "total_tokens": 256
+    },
+    {
+      "case_id": "TXT-002",
+      "model": "gemini-3.5-flash-lite",
+      "type": "text",
+      "expected": [
+        "lait",
+        "fromage",
+        "pomme de terre"
+      ],
+      "success": true,
+      "latency_seconds": 5.713,
+      "raw_response": "{\n  \"ingredients\": [\n    \"lait\",\n    \"fromage\",\n    \"pomme de terre\"\n  ]\n}",
+      "predicted": [
+        "lait",
+        "fromage",
+        "pomme de terre"
+      ],
+      "metrics": {
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "correct": [
+          "fromage",
+          "lait",
+          "pomme de terre"
+        ],
+        "missing": [],
+        "unexpected": []
+      },
+      "input_tokens": 224,
+      "output_tokens": 32,
+      "total_tokens": 256
+    },
+    {
+      "case_id": "TXT-003",
+      "model": "gemini-3.5-flash-lite",
+      "type": "text",
+      "expected": [
+        "tomate",
+        "pomme de terre",
+        "oeuf"
+      ],
+      "success": true,
+      "latency_seconds": 1.261,
+      "raw_response": "{\n  \"ingredients\": [\n    \"tomate\",\n    \"pomme de terre\",\n    \"oeuf\"\n  ]\n}",
+      "predicted": [
+        "tomate",
+        "pomme de terre",
+        "oeuf"
+      ],
+      "metrics": {
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "correct": [
+          "oeuf",
+          "pomme de terre",
+          "tomate"
+        ],
+        "missing": [],
+        "unexpected": []
+      },
+      "input_tokens": 220,
+      "output_tokens": 32,
+      "total_tokens": 252
+    },
+    {
+      "case_id": "TXT-004",
+      "model": "gemini-3.5-flash-lite",
+      "type": "text",
+      "expected": [],
+      "success": true,
+      "latency_seconds": 0.526,
+      "raw_response": "{\n  \"ingredients\": []\n}",
+      "predicted": [],
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "correct": [],
+        "missing": [],
+        "unexpected": []
+      },
+      "input_tokens": 216,
+      "output_tokens": 9,
+      "total_tokens": 225
+    },
+    {
+      "case_id": "IMG-001",
+      "model": "gemini-3.1-flash-lite",
+      "type": "image",
+      "expected": [
+        "carotte",
+        "celeri",
+        "pomme",
+        "poire",
+        "citron",
+        "melon",
+        "pates",
+        "tomate",
+        "viande",
+        "raisin",
+        "brocoli",
+        "poivron",
+        "yaourt",
+        "lait",
+        "pruneau",
+        "jus d'orange"
+      ],
+      "success": true,
+      "latency_seconds": 2.087,
+      "raw_response": "{\n  \"ingredients\": [\n    \"eau\",\n    \"carotte\",\n    \"céleri\",\n    \"sauce\",\n    \"pomme\",\n    \"poire\",\n    \"jus d'orange\",\n    \"huile\",\n    \"vinaigrette\",\n    \"fromage blanc\",\n    \"citron\",\n    \"pâte\",\n    \"tomate\",\n    \"melon\",\n    \"dinde\",\n    \"moutarde\",\n    \"confiture\",\n    \"pruneau\",\n    \"beurre d'arachide\",\n    \"thon\",\n    \"raisin\",\n    \"brocoli\",\n    \"poivron\"\n  ]\n}",
+      "predicted": [
+        "eau",
+        "carotte",
+        "céleri",
+        "sauce",
+        "pomme",
+        "poire",
+        "jus d'orange",
+        "huile",
+        "vinaigrette",
+        "fromage blanc",
+        "citron",
+        "pâte",
+        "tomate",
+        "melon",
+        "dinde",
+        "moutarde",
+        "confiture",
+        "pruneau",
+        "beurre d'arachide",
+        "thon",
+        "raisin",
+        "brocoli",
+        "poivron"
+      ],
+      "metrics": {
+        "true_positives": 12,
+        "false_positives": 11,
+        "false_negatives": 4,
+        "precision": 0.5217,
+        "recall": 0.75,
+        "f1_score": 0.6154,
+        "correct": [
+          "brocoli",
+          "carotte",
+          "celeri",
+          "citron",
+          "jus d'orange",
+          "melon",
+          "poire",
+          "poivron",
+          "pomme",
+          "pruneau",
+          "raisin",
+          "tomate"
+        ],
+        "missing": [
+          "lait",
+          "pates",
+          "viande",
+          "yaourt"
+        ],
+        "unexpected": [
+          "beurre d'arachide",
+          "confiture",
+          "dinde",
+          "eau",
+          "fromage blanc",
+          "huile",
+          "moutarde",
+          "pate",
+          "sauce",
+          "thon",
+          "vinaigrette"
+        ]
+      },
+      "input_tokens": 1285,
+      "output_tokens": 157,
+      "total_tokens": 1442
+    },
+    {
+      "case_id": "IMG-002",
+      "model": "gemini-3.1-flash-lite",
+      "type": "image",
+      "expected": [
+        "tomate",
+        "poivron",
+        "concombre",
+        "laitue",
+        "oeuf",
+        "radis",
+        "sandwich"
+      ],
+      "success": true,
+      "latency_seconds": 6.228,
+      "raw_response": "{\n  \"ingredients\": [\n    \"bouteille\",\n    \"oeuf\",\n    \"fromage\",\n    \"fraise\",\n    \"sandwich\",\n    \"tomate\",\n    \"poivron\",\n    \"chou\",\n    \"salade\",\n    \"concombre\",\n    \"banane\",\n    \"raisin\",\n    \"radis\",\n    \"lait\"\n  ]\n}",
+      "predicted": [
+        "bouteille",
+        "oeuf",
+        "fromage",
+        "fraise",
+        "sandwich",
+        "tomate",
+        "poivron",
+        "chou",
+        "salade",
+        "concombre",
+        "banane",
+        "raisin",
+        "radis",
+        "lait"
+      ],
+      "metrics": {
+        "true_positives": 6,
+        "false_positives": 8,
+        "false_negatives": 1,
+        "precision": 0.4286,
+        "recall": 0.8571,
+        "f1_score": 0.5714,
+        "correct": [
+          "concombre",
+          "oeuf",
+          "poivron",
+          "radis",
+          "sandwich",
+          "tomate"
+        ],
+        "missing": [
+          "laitue"
+        ],
+        "unexpected": [
+          "banane",
+          "bouteille",
+          "chou",
+          "fraise",
+          "fromage",
+          "lait",
+          "raisin",
+          "salade"
+        ]
+      },
+      "input_tokens": 1285,
+      "output_tokens": 98,
+      "total_tokens": 1383
+    },
+    {
+      "case_id": "IMG-003",
+      "model": "gemini-3.1-flash-lite",
+      "type": "image",
+      "expected": [
+        "tomate",
+        "fromage",
+        "raisin",
+        "citron",
+        "carotte",
+        "orange",
+        "oeuf"
+      ],
+      "success": true,
+      "latency_seconds": 1.678,
+      "raw_response": "{\n  \"ingredients\": [\n    \"oeuf\",\n    \"fromage\",\n    \"cornichon\",\n    \"tomate\",\n    \"citron\",\n    \"raisin\",\n    \"carotte\",\n    \"orange\"\n  ]\n}",
+      "predicted": [
+        "oeuf",
+        "fromage",
+        "cornichon",
+        "tomate",
+        "citron",
+        "raisin",
+        "carotte",
+        "orange"
+      ],
+      "metrics": {
+        "true_positives": 7,
+        "false_positives": 1,
+        "false_negatives": 0,
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1_score": 0.9333,
+        "correct": [
+          "carotte",
+          "citron",
+          "fromage",
+          "oeuf",
+          "orange",
+          "raisin",
+          "tomate"
+        ],
+        "missing": [],
+        "unexpected": [
+          "cornichon"
+        ]
+      },
+      "input_tokens": 1307,
+      "output_tokens": 60,
+      "total_tokens": 1367
+    },
+    {
+      "case_id": "IMG-004",
+      "model": "gemini-3.1-flash-lite",
+      "type": "image",
+      "expected": [
+        "aubergine",
+        "tomate",
+        "chou",
+        "laitue",
+        "poivron",
+        "concombre",
+        "oignon",
+        "betterave",
+        "carotte",
+        "ciboulette"
+      ],
+      "success": false,
+      "error_type": "ServerError",
+      "error_code": 503,
+      "latency_seconds": 2.733
+    },
+    {
+      "case_id": "IMG-005",
+      "model": "gemini-3.1-flash-lite",
+      "type": "image",
+      "expected": [
+        "tomate",
+        "concombre",
+        "oignon",
+        "piment",
+        "carotte",
+        "ail",
+        "pomme de terre"
+      ],
+      "success": true,
+      "latency_seconds": 8.304,
+      "raw_response": "{\n  \"ingredients\": [\n    \"tomate\",\n    \"oignon\",\n    \"concombre\",\n    \"piment\",\n    \"carotte\",\n    \"pomme de terre\"\n  ]\n}",
+      "predicted": [
+        "tomate",
+        "oignon",
+        "concombre",
+        "piment",
+        "carotte",
+        "pomme de terre"
+      ],
+      "metrics": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1_score": 0.9231,
+        "correct": [
+          "carotte",
+          "concombre",
+          "oignon",
+          "piment",
+          "pomme de terre",
+          "tomate"
+        ],
+        "missing": [
+          "ail"
+        ],
+        "unexpected": []
+      },
+      "input_tokens": 1269,
+      "output_tokens": 51,
+      "total_tokens": 1320
+    },
+    {
+      "case_id": "IMG-006",
+      "model": "gemini-3.1-flash-lite",
+      "type": "image",
+      "expected": [
+        "citron"
+      ],
+      "success": true,
+      "latency_seconds": 4.567,
+      "raw_response": "{\n  \"ingredients\": [\n    \"citron\"\n  ]\n}",
+      "predicted": [
+        "citron"
+      ],
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "correct": [
+          "citron"
+        ],
+        "missing": [],
+        "unexpected": []
+      },
+      "input_tokens": 1269,
+      "output_tokens": 18,
+      "total_tokens": 1287
+    },
+    {
+      "case_id": "TXT-001",
+      "model": "gemini-3.1-flash-lite",
+      "type": "text",
+      "expected": [
+        "tomate",
+        "oeuf",
+        "oignon"
+      ],
+      "success": true,
+      "latency_seconds": 3.246,
+      "raw_response": "{\"ingredients\": [\"tomate\", \"oeuf\", \"oignon\"]}",
+      "predicted": [
+        "tomate",
+        "oeuf",
+        "oignon"
+      ],
+      "metrics": {
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "correct": [
+          "oeuf",
+          "oignon",
+          "tomate"
+        ],
+        "missing": [],
+        "unexpected": []
+      },
+      "input_tokens": 226,
+      "output_tokens": 15,
+      "total_tokens": 241
+    },
+    {
+      "case_id": "TXT-002",
+      "model": "gemini-3.1-flash-lite",
+      "type": "text",
+      "expected": [
+        "lait",
+        "fromage",
+        "pomme de terre"
+      ],
+      "success": true,
+      "latency_seconds": 2.678,
+      "raw_response": "{\n  \"ingredients\": [\n    \"lait\",\n    \"fromage\",\n    \"pomme de terre\"\n  ]\n}",
+      "predicted": [
+        "lait",
+        "fromage",
+        "pomme de terre"
+      ],
+      "metrics": {
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "correct": [
+          "fromage",
+          "lait",
+          "pomme de terre"
+        ],
+        "missing": [],
+        "unexpected": []
+      },
+      "input_tokens": 224,
+      "output_tokens": 32,
+      "total_tokens": 256
+    },
+    {
+      "case_id": "TXT-003",
+      "model": "gemini-3.1-flash-lite",
+      "type": "text",
+      "expected": [
+        "tomate",
+        "pomme de terre",
+        "oeuf"
+      ],
+      "success": true,
+      "latency_seconds": 1.957,
+      "raw_response": "{\"ingredients\": [\"tomate\", \"pomme de terre\", \"oeuf\"]}",
+      "predicted": [
+        "tomate",
+        "pomme de terre",
+        "oeuf"
+      ],
+      "metrics": {
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "correct": [
+          "oeuf",
+          "pomme de terre",
+          "tomate"
+        ],
+        "missing": [],
+        "unexpected": []
+      },
+      "input_tokens": 220,
+      "output_tokens": 17,
+      "total_tokens": 237
+    },
+    {
+      "case_id": "TXT-004",
+      "model": "gemini-3.1-flash-lite",
+      "type": "text",
+      "expected": [],
+      "success": false,
+      "error_type": "ServerError",
+      "error_code": 503,
+      "latency_seconds": 1.609
+    }
+  ]
+}

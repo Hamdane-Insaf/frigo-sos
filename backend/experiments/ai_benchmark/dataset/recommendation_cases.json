@@ -1,0 +1,60 @@
+[
+  {
+    "id": "RECIPE-001",
+    "description": "Recette marocaine rapide",
+    "request": {
+      "ingredients": [
+        "tomate",
+        "oeuf",
+        "oignon",
+        "huile d'olive",
+        "sel",
+        "cumin"
+      ],
+      "cuisine": "moroccan",
+      "servings": 2,
+      "max_duration_minutes": 30,
+      "excluded_ingredients": [],
+      "allow_missing_ingredients": false
+    }
+  },
+  {
+    "id": "RECIPE-002",
+    "description": "Recette italienne avec exclusion des arachides",
+    "request": {
+      "ingredients": [
+        "pates",
+        "tomate",
+        "ail",
+        "huile d'olive",
+        "basilic",
+        "sel",
+        "arachide"
+      ],
+      "cuisine": "italian",
+      "servings": 4,
+      "max_duration_minutes": 30,
+      "excluded_ingredients": [
+        "arachide"
+      ],
+      "allow_missing_ingredients": false
+    }
+  },
+  {
+    "id": "RECIPE-003",
+    "description": "Recette française avec peu d'ingrédients",
+    "request": {
+      "ingredients": [
+        "pomme de terre",
+        "oeuf",
+        "beurre",
+        "sel"
+      ],
+      "cuisine": "french",
+      "servings": 2,
+      "max_duration_minutes": 30,
+      "excluded_ingredients": [],
+      "allow_missing_ingredients": false
+    }
+  }
+]

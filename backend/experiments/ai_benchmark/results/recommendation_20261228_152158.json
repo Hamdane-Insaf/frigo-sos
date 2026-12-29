@@ -1,0 +1,320 @@
+{
+  "summaries": {
+    "gemini-3.5-flash-lite": {
+      "total_cases": 3,
+      "successful_cases": 2,
+      "failed_cases": 1,
+      "average_score": 0.6667,
+      "fully_compliant_cases": 2,
+      "average_latency": 1.715
+    },
+    "gemini-3.1-flash-lite": {
+      "total_cases": 3,
+      "successful_cases": 3,
+      "failed_cases": 0,
+      "average_score": 0.9524,
+      "fully_compliant_cases": 2,
+      "average_latency": 1.58
+    }
+  },
+  "results": [
+    {
+      "case_id": "RECIPE-001",
+      "model": "gemini-3.5-flash-lite",
+      "success": true,
+      "raw_response": "{\n  \"title\": \"Oeufs à la tomate et au cumin\",\n  \"cuisine\": \"moroccan\",\n  \"servings\": 2,\n  \"duration_minutes\": 20,\n  \"ingredients\": [\n    \"tomate\",\n    \"oeuf\",\n    \"oignon\",\n    \"huile d'olive\",\n    \"sel\",\n    \"cumin\"\n  ],\n  \"steps\": [\n    {\n      \"instruction\": \"Émincer l'oignon et couper les tomates en dés.\",\n      \"duration_minutes\": 5,\n      \"timer_enabled\": false\n    },\n    {\n      \"instruction\": \"Faire chauffer l'huile d'olive dans une poêle et faire revenir l'oignon jusqu'à ce qu'il soit translucide.\",\n      \"duration_minutes\": 5,\n      \"timer_enabled\": true\n    },\n    {\n      \"instruction\": \"Ajouter les tomates, le sel et le cumin, puis laisser mijoter jusqu'à obtention d'une sauce.\",\n      \"duration_minutes\": 7,\n      \"timer_enabled\": false\n    },\n    {\n      \"instruction\": \"Creuser des puits dans la sauce, y casser les œufs, couvrir et cuire jusqu'à ce que les blancs soient pris.\",\n      \"duration_minutes\": 3,\n      \"timer_enabled\": false\n    }\n  ]\n}",
+      "recipe": {
+        "title": "Oeufs à la tomate et au cumin",
+        "cuisine": "moroccan",
+        "servings": 2,
+        "duration_minutes": 20,
+        "ingredients": [
+          "tomate",
+          "oeuf",
+          "oignon",
+          "huile d'olive",
+          "sel",
+          "cumin"
+        ],
+        "steps": [
+          {
+            "instruction": "Émincer l'oignon et couper les tomates en dés.",
+            "duration_minutes": 5,
+            "timer_enabled": false
+          },
+          {
+            "instruction": "Faire chauffer l'huile d'olive dans une poêle et faire revenir l'oignon jusqu'à ce qu'il soit translucide.",
+            "duration_minutes": 5,
+            "timer_enabled": true
+          },
+          {
+            "instruction": "Ajouter les tomates, le sel et le cumin, puis laisser mijoter jusqu'à obtention d'une sauce.",
+            "duration_minutes": 7,
+            "timer_enabled": false
+          },
+          {
+            "instruction": "Creuser des puits dans la sauce, y casser les œufs, couvrir et cuire jusqu'à ce que les blancs soient pris.",
+            "duration_minutes": 3,
+            "timer_enabled": false
+          }
+        ]
+      },
+      "evaluation": {
+        "checks": {
+          "cuisine_respected": true,
+          "servings_respected": true,
+          "duration_respected": true,
+          "excluded_ingredients_respected": true,
+          "available_ingredients_respected": true,
+          "steps_valid": true,
+          "timer_valid": true
+        },
+        "score": 1.0,
+        "all_constraints_passed": true,
+        "forbidden_used": [],
+        "unavailable_used": []
+      },
+      "total_tokens": 543,
+      "latency_seconds": 1.386
+    },
+    {
+      "case_id": "RECIPE-002",
+      "model": "gemini-3.5-flash-lite",
+      "success": true,
+      "raw_response": "{\n  \"title\": \"Pates a la tomate fraiche et basilic\",\n  \"cuisine\": \"italian\",\n  \"servings\": 4,\n  \"duration_minutes\": 20,\n  \"ingredients\": [\n    \"pates\",\n    \"tomate\",\n    \"ail\",\n    \"huile d'olive\",\n    \"basilic\",\n    \"sel\"\n  ],\n  \"steps\": [\n    {\n      \"instruction\": \"Faire bouillir une grande casserole d'eau salee.\",\n      \"duration_minutes\": 8,\n      \"timer_enabled\": true\n    },\n    {\n      \"instruction\": \"Plonger les pates dans l'eau bouillante et cuire selon le temps indique sur le paquet.\",\n      \"duration_minutes\": 10,\n      \"timer_enabled\": true\n    },\n    {\n      \"instruction\": \"Pendant ce temps, emincer l'ail et couper les tomates en des.\",\n      \"duration_minutes\": 5,\n      \"timer_enabled\": false\n    },\n    {\n      \"instruction\": \"Faire revenir l'ail dans l'huile d'olive puis ajouter les tomates et le basilic.\",\n      \"duration_minutes\": 5,\n      \"timer_enabled\": false\n    },\n    {\n      \"instruction\": \"Egoutter les pates, les melanger a la sauce tomate et servir chaud.\",\n      \"duration_minutes\": 2,\n      \"timer_enabled\": false\n    }\n  ]\n}",
+      "recipe": {
+        "title": "Pates a la tomate fraiche et basilic",
+        "cuisine": "italian",
+        "servings": 4,
+        "duration_minutes": 20,
+        "ingredients": [
+          "pates",
+          "tomate",
+          "ail",
+          "huile d'olive",
+          "basilic",
+          "sel"
+        ],
+        "steps": [
+          {
+            "instruction": "Faire bouillir une grande casserole d'eau salee.",
+            "duration_minutes": 8,
+            "timer_enabled": true
+          },
+          {
+            "instruction": "Plonger les pates dans l'eau bouillante et cuire selon le temps indique sur le paquet.",
+            "duration_minutes": 10,
+            "timer_enabled": true
+          },
+          {
+            "instruction": "Pendant ce temps, emincer l'ail et couper les tomates en des.",
+            "duration_minutes": 5,
+            "timer_enabled": false
+          },
+          {
+            "instruction": "Faire revenir l'ail dans l'huile d'olive puis ajouter les tomates et le basilic.",
+            "duration_minutes": 5,
+            "timer_enabled": false
+          },
+          {
+            "instruction": "Egoutter les pates, les melanger a la sauce tomate et servir chaud.",
+            "duration_minutes": 2,
+            "timer_enabled": false
+          }
+        ]
+      },
+      "evaluation": {
+        "checks": {
+          "cuisine_respected": true,
+          "servings_respected": true,
+          "duration_respected": true,
+          "excluded_ingredients_respected": true,
+          "available_ingredients_respected": true,
+          "steps_valid": true,
+          "timer_valid": true
+        },
+        "score": 1.0,
+        "all_constraints_passed": true,
+        "forbidden_used": [],
+        "unavailable_used": []
+      },
+      "total_tokens": 576,
+      "latency_seconds": 2.044
+    },
+    {
+      "case_id": "RECIPE-003",
+      "model": "gemini-3.5-flash-lite",
+      "success": false,
+      "error_type": "ServerError",
+      "error_code": 503,
+      "latency_seconds": 0.896
+    },
+    {
+      "case_id": "RECIPE-001",
+      "model": "gemini-3.1-flash-lite",
+      "success": true,
+      "raw_response": "{\n  \"title\": \"Oeufs à la tomate et au cumin\",\n  \"cuisine\": \"moroccan\",\n  \"servings\": 2,\n  \"duration_minutes\": 20,\n  \"ingredients\": [\n    \"tomate\",\n    \"oeuf\",\n    \"oignon\",\n    \"huile d'olive\",\n    \"sel\",\n    \"cumin\"\n  ],\n  \"steps\": [\n    {\n      \"instruction\": \"Émincer l'oignon et couper les tomates en dés.\",\n      \"duration_minutes\": 5,\n      \"timer_enabled\": false\n    },\n    {\n      \"instruction\": \"Faire revenir l'oignon dans l'huile d'olive dans une poêle, ajouter les tomates, le sel et le cumin, puis laisser mijoter.\",\n      \"duration_minutes\": 10,\n      \"timer_enabled\": true\n    },\n    {\n      \"instruction\": \"Casser les oeufs sur la préparation, couvrir et cuire jusqu'à ce que le blanc soit pris.\",\n      \"duration_minutes\": 5,\n      \"timer_enabled\": false\n    }\n  ]\n}",
+      "recipe": {
+        "title": "Oeufs à la tomate et au cumin",
+        "cuisine": "moroccan",
+        "servings": 2,
+        "duration_minutes": 20,
+        "ingredients": [
+          "tomate",
+          "oeuf",
+          "oignon",
+          "huile d'olive",
+          "sel",
+          "cumin"
+        ],
+        "steps": [
+          {
+            "instruction": "Émincer l'oignon et couper les tomates en dés.",
+            "duration_minutes": 5,
+            "timer_enabled": false
+          },
+          {
+            "instruction": "Faire revenir l'oignon dans l'huile d'olive dans une poêle, ajouter les tomates, le sel et le cumin, puis laisser mijoter.",
+            "duration_minutes": 10,
+            "timer_enabled": true
+          },
+          {
+            "instruction": "Casser les oeufs sur la préparation, couvrir et cuire jusqu'à ce que le blanc soit pris.",
+            "duration_minutes": 5,
+            "timer_enabled": false
+          }
+        ]
+      },
+      "evaluation": {
+        "checks": {
+          "cuisine_respected": true,
+          "servings_respected": true,
+          "duration_respected": true,
+          "excluded_ingredients_respected": true,
+          "available_ingredients_respected": true,
+          "steps_valid": true,
+          "timer_valid": true
+        },
+        "score": 1.0,
+        "all_constraints_passed": true,
+        "forbidden_used": [],
+        "unavailable_used": []
+      },
+      "total_tokens": 486,
+      "latency_seconds": 2.141
+    },
+    {
+      "case_id": "RECIPE-002",
+      "model": "gemini-3.1-flash-lite",
+      "success": true,
+      "raw_response": "{\n  \"title\": \"Pâtes à la sauce tomate à l'ail et au basilic\",\n  \"cuisine\": \"italian\",\n  \"servings\": 4,\n  \"duration_minutes\": 20,\n  \"ingredients\": [\n    \"pate\",\n    \"tomate\",\n    \"ail\",\n    \"huile d'olive\",\n    \"basilic\",\n    \"sel\"\n  ],\n  \"steps\": [\n    {\n      \"instruction\": \"Faire bouillir une grande casserole d'eau salée et cuire les pâtes selon les instructions du paquet.\",\n      \"duration_minutes\": 10,\n      \"timer_enabled\": true\n    },\n    {\n      \"instruction\": \"Pendant ce temps, faire revenir l'ail émincé dans une poêle avec de l'huile d'olive jusqu'à ce qu'il soit doré.\",\n      \"duration_minutes\": 3,\n      \"timer_enabled\": false\n    },\n    {\n      \"instruction\": \"Ajouter les tomates coupées en dés à la poêle et laisser mijoter jusqu'à ce qu'elles fondent en sauce.\",\n      \"duration_minutes\": 7,\n      \"timer_enabled\": false\n    },\n    {\n      \"instruction\": \"Égoutter les pâtes, les mélanger à la sauce et ajouter le basilic frais ciselé avant de servir.\",\n      \"duration_minutes\": 0,\n      \"timer_enabled\": false\n    }\n  ]\n}",
+      "recipe": {
+        "title": "Pâtes à la sauce tomate à l'ail et au basilic",
+        "cuisine": "italian",
+        "servings": 4,
+        "duration_minutes": 20,
+        "ingredients": [
+          "pate",
+          "tomate",
+          "ail",
+          "huile d'olive",
+          "basilic",
+          "sel"
+        ],
+        "steps": [
+          {
+            "instruction": "Faire bouillir une grande casserole d'eau salée et cuire les pâtes selon les instructions du paquet.",
+            "duration_minutes": 10,
+            "timer_enabled": true
+          },
+          {
+            "instruction": "Pendant ce temps, faire revenir l'ail émincé dans une poêle avec de l'huile d'olive jusqu'à ce qu'il soit doré.",
+            "duration_minutes": 3,
+            "timer_enabled": false
+          },
+          {
+            "instruction": "Ajouter les tomates coupées en dés à la poêle et laisser mijoter jusqu'à ce qu'elles fondent en sauce.",
+            "duration_minutes": 7,
+            "timer_enabled": false
+          },
+          {
+            "instruction": "Égoutter les pâtes, les mélanger à la sauce et ajouter le basilic frais ciselé avant de servir.",
+            "duration_minutes": 0,
+            "timer_enabled": false
+          }
+        ]
+      },
+      "evaluation": {
+        "checks": {
+          "cuisine_respected": true,
+          "servings_respected": true,
+          "duration_respected": true,
+          "excluded_ingredients_respected": true,
+          "available_ingredients_respected": false,
+          "steps_valid": true,
+          "timer_valid": true
+        },
+        "score": 0.8571,
+        "all_constraints_passed": false,
+        "forbidden_used": [],
+        "unavailable_used": [
+          "pate"
+        ]
+      },
+      "total_tokens": 571,
+      "latency_seconds": 1.347
+    },
+    {
+      "case_id": "RECIPE-003",
+      "model": "gemini-3.1-flash-lite",
+      "success": true,
+      "raw_response": "{\n  \"title\": \"Pommes de terre sautées à l'œuf au plat\",\n  \"cuisine\": \"french\",\n  \"servings\": 2,\n  \"duration_minutes\": 25,\n  \"ingredients\": [\n    \"pomme de terre\",\n    \"oeuf\",\n    \"beurre\",\n    \"sel\"\n  ],\n  \"steps\": [\n    {\n      \"instruction\": \"Éplucher les pommes de terre et les couper en petits dés.\",\n      \"duration_minutes\": 5,\n      \"timer_enabled\": false\n    },\n    {\n      \"instruction\": \"Faire fondre le beurre dans une poêle et faire sauter les pommes de terre jusqu'à ce qu'elles soient dorées et tendres.\",\n      \"duration_minutes\": 15,\n      \"timer_enabled\": true\n    },\n    {\n      \"instruction\": \"Casser les œufs directement sur les pommes de terre dans la poêle, saler, et cuire jusqu'à ce que le blanc soit pris.\",\n      \"duration_minutes\": 5,\n      \"timer_enabled\": false\n    }\n  ]\n}",
+      "recipe": {
+        "title": "Pommes de terre sautées à l'œuf au plat",
+        "cuisine": "french",
+        "servings": 2,
+        "duration_minutes": 25,
+        "ingredients": [
+          "pomme de terre",
+          "oeuf",
+          "beurre",
+          "sel"
+        ],
+        "steps": [
+          {
+            "instruction": "Éplucher les pommes de terre et les couper en petits dés.",
+            "duration_minutes": 5,
+            "timer_enabled": false
+          },
+          {
+            "instruction": "Faire fondre le beurre dans une poêle et faire sauter les pommes de terre jusqu'à ce qu'elles soient dorées et tendres.",
+            "duration_minutes": 15,
+            "timer_enabled": true
+          },
+          {
+            "instruction": "Casser les œufs directement sur les pommes de terre dans la poêle, saler, et cuire jusqu'à ce que le blanc soit pris.",
+            "duration_minutes": 5,
+            "timer_enabled": false
+          }
+        ]
+      },
+      "evaluation": {
+        "checks": {
+          "cuisine_respected": true,
+          "servings_respected": true,
+          "duration_respected": true,
+          "excluded_ingredients_respected": true,
+          "available_ingredients_respected": true,
+          "steps_valid": true,
+          "timer_valid": true
+        },
+        "score": 1.0,
+        "all_constraints_passed": true,
+        "forbidden_used": [],
+        "unavailable_used": []
+      },
+      "total_tokens": 476,
+      "latency_seconds": 1.251
+    }
+  ]
+}
