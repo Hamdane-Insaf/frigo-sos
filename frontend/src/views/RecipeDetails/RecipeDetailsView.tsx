@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CookingMode } from "../../features/cooking/CookingMode";
 
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 
@@ -48,6 +49,7 @@ interface RecipeContentProps {
 function RecipeContent({ recipe, onBack }: RecipeContentProps) {
   const [servings, setServings] = useState(recipe.servings);
 
+  const [cooking, setCooking] = useState(false);
   const [showSteps, setShowSteps] = useState(false);
 
   const reduceMotion = useReducedMotion();
@@ -127,14 +129,32 @@ function RecipeContent({ recipe, onBack }: RecipeContentProps) {
           </aside>
         )}
 
-        {!showSteps && orderedSteps.length > 0 && (
-          <Button
-            fullWidth
-            rightIcon={<ArrowRight size={18} />}
-            onClick={() => setShowSteps(true)}
-          >
-            Aux fourneaux !
-          </Button>
+        {orderedSteps.length > 0 && (
+          <div>
+            <Button
+              fullWidth
+              rightIcon={<ArrowRight size={18} />}
+              onClick={() => setCooking(true)}
+            >
+              Aux fourneaux !
+            </Button>
+            <Button
+              fullWidth
+              variant="ghost"
+              aria-expanded={showSteps}
+              onClick={() => setShowSteps(!showSteps)}
+            >
+              {showSteps ? "Masquer les étapes" : "Voir toutes les étapes"}
+            </Button>
+          </div>
+        )}
+
+        {cooking && (
+          <CookingMode
+            recipe={recipe}
+            servings={servings}
+            onExit={() => setCooking(false)}
+          />
         )}
 
         {showSteps && (
