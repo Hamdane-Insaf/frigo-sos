@@ -124,7 +124,7 @@ export function RecipeIdeas() {
             <RecipeCard
               key={idea.id}
               recipe={idea}
-              to={`/explorer?q=${encodeURIComponent(idea.title)}`}
+              to={`/recettes/${idea.id}`}
             />
           ))}
       </div>
