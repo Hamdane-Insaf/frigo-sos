@@ -1,0 +1,40 @@
+
+.photo-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.photo-preview h2 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.photo-preview__media {
+  width: 100%;
+  aspect-ratio: 350 / 385;
+
+  overflow: hidden;
+
+  background: var(--color-illustration-backdrop);
+  border-radius: var(--radius-lg);
+}
+
+.photo-preview__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+.photo-preview p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.photo-preview__notice {
+  text-align: center;
+}

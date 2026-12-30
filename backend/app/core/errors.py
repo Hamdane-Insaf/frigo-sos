@@ -13,7 +13,7 @@ def error_response(status: int, code: str, message: str, details=None):
                 "code": code,
                 "message": message,
                 "details": details or [],
-                "request_id": f"req-{uuid4(), hex[:12]}",
+                "request_id": f"req-{uuid4().hex[:12]}",
             }
         },
     )
