@@ -1,5 +1,5 @@
-import { useState } from "react";
-import type { FormEvent } from "react";
+import { useId, useRef, useState } from "react";
+import { ingredientKey, suggestIngredients, searchKey } from "../../data/ingredientDictionary";
 
 import { ArrowRight, Check, Plus, ShoppingBasket, X } from "lucide-react";
 
@@ -20,14 +20,6 @@ interface IngredientListProps {
   onValidate: () => void;
 }
 
-function normalizeIngredient(name: string) {
-  return name
-    .trim()
-    .replace(/\s+/g, " ")
-    .normalize("NFC")
-    .toLocaleLowerCase("fr");
-}
-
 function createIngredientId() {
   return (
     globalThis.crypto?.randomUUID?.() ??
@@ -46,23 +38,35 @@ export function IngredientList({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
+  const listId = useId();
+  const field = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const options = suggestIngredients(value, ingredients
+    .filter(item => item.id !== editingId).map(item => item.name));
+  const visible = open && options.length > 0;
+
+  const close = () => {
+    setOpen(false);
+    setActive(-1);
+  };
+
   const resetInput = () => {
+    close();
     setValue("");
     setEditingId(null);
     setError("");
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    const name = value.trim().replace(/\s+/g, " ");
-
+  const save = (raw: string) => {
+    close();
+    const name = raw.trim().replace(/\s+/g, " ");
     if (!name) return;
 
     const alreadyExists = ingredients.some(
       (ingredient) =>
         ingredient.id !== editingId &&
-        normalizeIngredient(ingredient.name) === normalizeIngredient(name),
+        ingredientKey(ingredient.name) === ingredientKey(name),
     );
 
     if (alreadyExists) {
@@ -87,9 +91,12 @@ export function IngredientList({
     }
 
     resetInput();
+    field.current?.querySelector("input")?.focus();
   };
 
   const handleEdit = (ingredient: Ingredient) => {
+    close();
+    field.current?.querySelector("input")?.focus();
     setEditingId(ingredient.id);
     setValue(ingredient.name);
     setError("");
@@ -123,17 +130,82 @@ export function IngredientList({
         Ajoute ou corrige les ingrédients dont tu disposes.
       </p>
 
-      <form className="ingredient-list__form" onSubmit={handleSubmit}>
-        <Input
-          aria-label="Nom de l’ingrédient"
-          placeholder="Ex. : tomates, œufs..."
-          value={value}
-          maxLength={60}
-          onChange={(event) => {
-            setValue(event.target.value);
-            setError("");
-          }}
-        />
+      <form
+        className="ingredient-list__form"
+        onSubmit={(event) => {
+          event.preventDefault();
+          save(value);
+        }}
+      >
+        <div ref={field} className="ingredient-search">
+          <Input
+            role="combobox"
+            aria-label="Nom de l’ingrédient"
+            aria-autocomplete="list"
+            aria-controls={visible ? listId : undefined}
+            aria-expanded={visible}
+            aria-activedescendant={
+              visible && options[active] ? listId + "-" + active : undefined
+            }
+            autoComplete="off"
+            placeholder="Ex. : tomates, œufs..."
+            value={value}
+            maxLength={60}
+            onFocus={() => setOpen(true)}
+            onBlur={close}
+            onChange={(event) => {
+              setValue(event.target.value);
+              setOpen(true);
+              setActive(-1);
+              setError("");
+            }}
+            onKeyDown={(event) => {
+              if (event.nativeEvent.isComposing) return;
+              const key = event.key;
+              if (key === "Escape") {
+                close();
+              } else if (options.length && (key === "ArrowDown" || key === "ArrowUp")) {
+                event.preventDefault();
+                setOpen(true);
+                setActive(key === "ArrowDown" ? (active + 1) % options.length
+                  : active <= 0 ? options.length - 1 : active - 1);
+              } else if (key === "Enter" && visible && options[active]) {
+                event.preventDefault();
+                save(options[active]);
+              }
+            }}
+          />
+          {visible && (
+            <motion.ul
+              id={listId}
+              role="listbox"
+              aria-label="Suggestions d’ingrédients"
+              className="ingredient-search__options"
+              initial={reduceMotion ? false : { opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.14 }}
+            >
+              {options.map((name, index) => {
+                let end = 0;
+                const prefix = searchKey(value);
+                while (end < name.length && !searchKey(name.slice(0, end)).startsWith(prefix)) end++;
+                return (
+                  <li
+                    key={name}
+                    id={listId + "-" + index}
+                    role="option"
+                    aria-selected={index === active}
+                    onPointerDown={(event) => event.preventDefault()}
+                    onClick={() => save(name)}
+                  >
+                    <span><strong>{name.slice(0, end)}</strong>{name.slice(end)}</span>
+                    <Plus size={16} aria-hidden="true" />
+                  </li>
+                );
+              })}
+            </motion.ul>
+          )}
+        </div>
 
         <button
           type="submit"
