@@ -15,11 +15,13 @@ interface CookingEntry {
   servings: number;
 }
 
-const db = new Dexie("frigo-sos-notebook");
+export const db = new Dexie("frigo-sos-notebook");
 db.version(1).stores({
   saved_recipes: "recipe_id, saved_at",
   history: "entry_id, cooked_at",
 });
+
+db.version(2).stores({ profile: "id" });
 
 const favorites: Table<Favorite, string> = db.table("saved_recipes");
 const history: Table<CookingEntry, string> = db.table("history");
