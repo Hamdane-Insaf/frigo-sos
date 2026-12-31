@@ -1,8 +1,5 @@
 from app.schemas.recipe import Recipe, SuggestionRequest, SuggestionResponse
-
-
-class AIUnavailable(Exception):
-    pass
+from app.ai.exceptions import AIUnavailable
 
 
 def generate_suggestions(
