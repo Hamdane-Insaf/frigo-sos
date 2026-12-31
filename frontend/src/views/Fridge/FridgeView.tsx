@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
-import { ChevronLeft, Camera, CheckCircle2 } from "lucide-react";
+import { ChevronLeft, Camera } from "lucide-react";
 
 import { Button } from "../../components/ui/Button";
 
@@ -11,6 +11,9 @@ import { IngredientList } from "../../features/fridge/components/IngredientList"
 
 import type { Ingredient } from "../../features/fridge/types/fridge.types";
 
+import { MealOptions } from "../../features/fridge/components/MealOptions/MealOptions";
+import { startMeal, type MealDraft } from "../../features/fridge/mealDraft";
+import { readProfile } from "../../storage/profile";
 import "./FridgeView.css";
 
 const steps = ["Photo", "Ingrédients", "Préférences"];
@@ -32,10 +35,39 @@ export function FridgeView() {
     searchParams.get("step") === "preferences" &&
     ingredients.length > 0;
 
+  const second = isPreferences && searchParams.get("panel") === "tastes";
+  const [defaults, setDefaults] = useState<MealDraft | null>(null);
+  const [draft, setDraft] = useState<MealDraft | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const header = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!isPreferences || defaults) return;
+    let active = true;
+    readProfile()
+      .then((profile) => {
+        if (!active) return;
+        const values = startMeal(profile);
+        setDefaults(values);
+        setDraft(values);
+      })
+      .catch(() => {
+        if (active) setFailed(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isPreferences, defaults, attempt]);
+
+  useEffect(() => {
+    if (isPreferences) header.current?.scrollIntoView({ block: "start" });
+  }, [isPreferences, second]);
+
   const activeStep = isPreferences ? 3 : isManual ? 2 : 1;
 
   const title = isPreferences
-    ? "Mes préférences"
+    ? "À ta façon"
     : isManual
       ? "Saisir mes ingrédients"
       : "Scanner mes ingrédients";
@@ -52,7 +84,7 @@ export function FridgeView() {
 
   const handleBack = () => {
     if (isPreferences) {
-      navigate("/frigo?mode=manual");
+      navigate(-1);
       return;
     }
 
@@ -71,7 +103,7 @@ export function FridgeView() {
 
   return (
     <div className="fridge-view">
-      <header className="fridge-view__header">
+      <header ref={header} className="fridge-view__header">
         <button
           type="button"
           className="fridge-view__back"
@@ -107,29 +139,36 @@ export function FridgeView() {
       </header>
 
       {isPreferences ? (
-        <section className="fridge-view__confirmation">
-          <CheckCircle2 size={32} strokeWidth={1.5} />
-
-          <h2>Ingrédients confirmés !</h2>
-
-          <p>
-            {ingredients.length} ingrédient
-            {ingredients.length > 1 ? "s" : ""} dans ta liste.
-          </p>
-
-          <p className="fridge-view__description">
-            Les préférences culinaires seront disponibles à la prochaine étape
-            du développement.
-          </p>
-
-          <Button
-            variant="secondary"
-            fullWidth
-            onClick={() => navigate("/frigo?mode=manual")}
-          >
-            Modifier mes ingrédients
-          </Button>
-        </section>
+        failed ? (
+          <section role="alert">
+            <p>
+              Impossible de lire tes préférences. Vérifie ton profil avant de
+              continuer.
+            </p>
+            <Button
+              onClick={() => {
+                setFailed(false);
+                setAttempt((n) => n + 1);
+              }}
+            >
+              Réessayer
+            </Button>
+          </section>
+        ) : draft && defaults ? (
+          <MealOptions
+            key={second ? "tastes" : "time"}
+            draft={draft}
+            ingredients={ingredients}
+            second={second}
+            onChange={setDraft}
+            onNext={() =>
+              navigate("/frigo?mode=manual&step=preferences&panel=tastes")
+            }
+            onEdit={handleBack}
+          />
+        ) : (
+          <p role="status">Lecture de ton profil…</p>
+        )
       ) : isManual ? (
         <>
           <IngredientList
