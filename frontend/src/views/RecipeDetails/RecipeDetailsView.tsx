@@ -1,4 +1,6 @@
+import { FavoriteButton } from "../../features/notebook/FavoriteButton";
 import { useState } from "react";
+import { CookingMode } from "../../features/cooking/CookingMode";
 
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 
@@ -41,13 +43,15 @@ const allergenLabels: Record<string, string> = {
 };
 
 interface RecipeContentProps {
+  initialServings?: number;
   recipe: ApiRecipe;
   onBack: () => void;
 }
 
-function RecipeContent({ recipe, onBack }: RecipeContentProps) {
-  const [servings, setServings] = useState(recipe.servings);
+export function RecipeContent({ recipe, onBack, initialServings }: RecipeContentProps) {
+  const [servings, setServings] = useState(initialServings ?? recipe.servings);
 
+  const [cooking, setCooking] = useState(false);
   const [showSteps, setShowSteps] = useState(false);
 
   const reduceMotion = useReducedMotion();
@@ -60,11 +64,14 @@ function RecipeContent({ recipe, onBack }: RecipeContentProps) {
 
   return (
     <div className="recipe-details">
-      <RecipeHero
-        title={recipe.title}
-        imageUrl={preview.imageUrl}
-        onBack={onBack}
-      />
+      <div className="book-image">
+        <RecipeHero
+          title={recipe.title}
+          imageUrl={preview.imageUrl}
+          onBack={onBack}
+        />
+        <FavoriteButton recipe={recipe} compact />
+      </div>
 
       <motion.article
         className="recipe-details__sheet"
@@ -127,14 +134,32 @@ function RecipeContent({ recipe, onBack }: RecipeContentProps) {
           </aside>
         )}
 
-        {!showSteps && orderedSteps.length > 0 && (
-          <Button
-            fullWidth
-            rightIcon={<ArrowRight size={18} />}
-            onClick={() => setShowSteps(true)}
-          >
-            Aux fourneaux !
-          </Button>
+        {orderedSteps.length > 0 && (
+          <div>
+            <Button
+              fullWidth
+              rightIcon={<ArrowRight size={18} />}
+              onClick={() => setCooking(true)}
+            >
+              Aux fourneaux !
+            </Button>
+            <Button
+              fullWidth
+              variant="ghost"
+              aria-expanded={showSteps}
+              onClick={() => setShowSteps(!showSteps)}
+            >
+              {showSteps ? "Masquer les étapes" : "Voir toutes les étapes"}
+            </Button>
+          </div>
+        )}
+
+        {cooking && (
+          <CookingMode
+            recipe={recipe}
+            servings={servings}
+            onExit={() => setCooking(false)}
+          />
         )}
 
         {showSteps && (

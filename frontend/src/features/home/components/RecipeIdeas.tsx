@@ -1,3 +1,4 @@
+import { FavoriteButton } from "../../notebook/FavoriteButton";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -121,11 +122,13 @@ export function RecipeIdeas() {
 
         {status === "ready" &&
           ideas.map((idea) => (
-            <RecipeCard
-              key={idea.id}
-              recipe={idea}
-              to={`/recettes/${idea.id}`}
-            />
+            <div className="book-home-card" key={idea.id}>
+              <RecipeCard
+                recipe={idea}
+                to={`/recettes/${idea.id}`}
+              />
+              <FavoriteButton recipe={idea} compact />
+            </div>
           ))}
       </div>
     </section>
