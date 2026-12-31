@@ -1,3 +1,4 @@
+import { NotebookView, NotebookRecipeView } from "../views/Notebook/NotebookView";
 import { useState } from "react";
 
 import { Routes, Route, Navigate } from "react-router-dom";
@@ -56,7 +57,8 @@ export function AppRoutes() {
 
         <Route path="frigo" element={<FridgeView />} />
 
-        <Route path="carnet" element={<PlaceholderView title="Mon carnet" />} />
+        <Route path="carnet" element={<NotebookView />} />
+        <Route path="carnet/:kind/:entryId" element={<NotebookRecipeView />} />
 
         <Route path="profil" element={<PlaceholderView title="Profil" />} />
       </Route>

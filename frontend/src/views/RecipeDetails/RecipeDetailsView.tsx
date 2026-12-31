@@ -1,3 +1,4 @@
+import { FavoriteButton } from "../../features/notebook/FavoriteButton";
 import { useState } from "react";
 import { CookingMode } from "../../features/cooking/CookingMode";
 
@@ -42,12 +43,13 @@ const allergenLabels: Record<string, string> = {
 };
 
 interface RecipeContentProps {
+  initialServings?: number;
   recipe: ApiRecipe;
   onBack: () => void;
 }
 
-function RecipeContent({ recipe, onBack }: RecipeContentProps) {
-  const [servings, setServings] = useState(recipe.servings);
+export function RecipeContent({ recipe, onBack, initialServings }: RecipeContentProps) {
+  const [servings, setServings] = useState(initialServings ?? recipe.servings);
 
   const [cooking, setCooking] = useState(false);
   const [showSteps, setShowSteps] = useState(false);
@@ -62,11 +64,14 @@ function RecipeContent({ recipe, onBack }: RecipeContentProps) {
 
   return (
     <div className="recipe-details">
-      <RecipeHero
-        title={recipe.title}
-        imageUrl={preview.imageUrl}
-        onBack={onBack}
-      />
+      <div className="book-image">
+        <RecipeHero
+          title={recipe.title}
+          imageUrl={preview.imageUrl}
+          onBack={onBack}
+        />
+        <FavoriteButton recipe={recipe} compact />
+      </div>
 
       <motion.article
         className="recipe-details__sheet"
