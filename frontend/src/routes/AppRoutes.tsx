@@ -1,11 +1,10 @@
 import { NotebookView, NotebookRecipeView } from "../views/Notebook/NotebookView";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import { MobileLayout } from "../components/layout/MobileLayout/MobileLayout";
 
-import { PlaceholderView } from "../views/PlaceholderView";
 import { OnboardingView } from "../views/Onboarding/OnboardingView";
 import { HomeView } from "../views/Home/HomeView";
 import { ExplorerView } from "../views/Explorer/ExplorerView";
@@ -16,6 +15,10 @@ import {
   hasCompletedOnboarding,
   completeOnboarding,
 } from "../storage/onboardingStorage";
+
+const ProfileView = lazy(() =>
+  import("../views/Profile/ProfileView").then(module => ({ default: module.ProfileView })),
+);
 
 export function AppRoutes() {
   const [onboardingCompleted, setOnboardingCompleted] = useState(
@@ -60,7 +63,14 @@ export function AppRoutes() {
         <Route path="carnet" element={<NotebookView />} />
         <Route path="carnet/:kind/:entryId" element={<NotebookRecipeView />} />
 
-        <Route path="profil" element={<PlaceholderView title="Profil" />} />
+        <Route
+          path="profil"
+          element={
+            <Suspense fallback={<p role="status">Ouverture du profil…</p>}>
+              <ProfileView />
+            </Suspense>
+          }
+        />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
