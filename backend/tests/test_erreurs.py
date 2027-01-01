@@ -2,6 +2,8 @@ from uuid import uuid4
 
 import pytest
 
+from app.api import ingredients as api
+
 PHOTOS = "/api/ai/ingredients/recognize"
 JPEG = b"\xff\xd8\xffabc"
 
@@ -53,7 +55,12 @@ def test_ni_ia_ni_recette_de_secours(client, headers):
     verifier_erreur(reponse, 503, "SERVICE_UNAVAILABLE")
 
 
-def test_texte_sans_ia(client, headers):
+def test_texte_sans_ia(client, headers, monkeypatch):
+    def ia_indisponible(texte, langue):
+        raise api.AIUnavailable()
+
+    # Simulation : le test ne dépend ni de Gemini ni d'une clé
+    monkeypatch.setattr(api, "parse_text", ia_indisponible)
     reponse = client.post(
         "/api/ai/ingredients/parse-text",
         json={"text": "2 oeufs", "language": "fr"}, headers=headers,
