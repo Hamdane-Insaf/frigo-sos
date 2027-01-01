@@ -1,0 +1,142 @@
+.meal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.meal fieldset {
+  min-width: 0;
+  padding: 0 0 var(--space-4);
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.meal legend {
+  padding: 0;
+  margin-bottom: var(--space-3);
+  font: 600 1.25rem/1.25 var(--font-heading);
+}
+.meal p, .meal label {
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+.meal p { margin: 0; color: var(--color-text-muted); }
+.meal .meal__note {
+  padding: var(--space-3) var(--space-4);
+  display: grid;
+  gap: 4px;
+  background: var(--color-vanilla);
+  border-radius: var(--radius-lg);
+}
+.meal__note p { color: var(--color-text); }
+.meal__edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0;
+  min-height: 42px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: 600 var(--font-size-sm)/1.3 var(--font-body);
+  cursor: pointer;
+}
+
+.meal__line, .meal__ticks, .meal__stepper, .meal__chips {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.meal__line, .meal__ticks { justify-content: space-between; }
+.meal__line strong, .meal__stepper output { font: 600 1.2rem/1.3 var(--font-heading); }
+.meal__stepper output { text-align: center; min-width: 8rem; }
+.meal__chips { flex-wrap: wrap; }
+.meal__stepper button, .meal__chips button {
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font: 500 var(--font-size-sm)/1.25 var(--font-body);
+  overflow-wrap: anywhere;
+}
+.meal__stepper button:disabled { opacity: .45; cursor: default; }
+.meal__chips button[aria-pressed=true] {
+  background: var(--color-vanilla);
+  border-color: var(--color-primary-hover);
+  font-weight: 600;
+}
+.meal input[type=range] {
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: 36px;
+  accent-color: var(--color-primary);
+}
+.meal__ticks { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.meal input[role=switch] {
+  appearance: none;
+  flex: 0 0 48px;
+  height: 28px;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.meal input[role=switch]::before {
+  display: block;
+  content: "";
+  width: 20px;
+  height: 20px;
+  margin: 3px;
+  background: var(--color-text-muted);
+  border-radius: 50%;
+}
+.meal input[role=switch]:checked { background: var(--color-primary); border-color: var(--color-primary-hover); }
+.meal input[role=switch]:checked::before { transform: translateX(20px); background: var(--color-text); }
+.meal__budget { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 8px; }
+.meal input:is([type=number],[type=text]) {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  color: inherit;
+  background: var(--color-surface);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-top: var(--space-1);
+  font: 400 1rem/1.4 var(--font-body);
+}
+.meal .meal__chips + label, .meal .meal__chips + p, .meal .meal__line + p {
+  display: block;
+  margin-top: var(--space-3);
+}
+.meal p + .meal__chips { margin-top: var(--space-2); }
+.meal :focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.meal p[role=alert] { color: var(--color-error); }
+@media (prefers-reduced-motion: no-preference) {
+  .meal input[role=switch]::before { transition: transform var(--transition-fast); }
+  .meal__chips button { transition: background-color var(--transition-fast); }
+}
+
+.meal .meal__temporary-note {
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
